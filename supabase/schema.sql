@@ -59,6 +59,26 @@ create index if not exists party_messages_party_created_idx
 create index if not exists friend_requests_receiver_status_idx
   on public.friend_requests (receiver_id, status);
 
+-- Automatically add a party creator as its first member.
+create or replace function public.add_party_leader_as_member()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $
+begin
+  insert into public.party_members (party_id, user_id)
+  values (new.id, new.leader_id)
+  on conflict do nothing;
+  return new;
+end;
+$;
+
+drop trigger if exists party_leader_membership on public.parties;
+create trigger party_leader_membership
+after insert on public.parties
+for each row execute function public.add_party_leader_as_member();
+
 -- Helper avoids recursive RLS policies on party_members.
 create or replace function public.is_party_member(target_party uuid)
 returns boolean
@@ -120,9 +140,8 @@ using (leader_id = auth.uid());
 create policy "Members can view party roster"
 on public.party_members for select to authenticated
 using (user_id = auth.uid() or public.is_party_member(party_id));
-create policy "Users can join themselves"
-on public.party_members for insert to authenticated
-with check (user_id = auth.uid());
+-- Membership inserts are intentionally not open to clients. Add members
+-- through a trusted invite-code validation function (to be implemented).
 create policy "Users can leave themselves"
 on public.party_members for delete to authenticated
 using (user_id = auth.uid());
