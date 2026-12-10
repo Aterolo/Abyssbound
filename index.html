@@ -64,6 +64,7 @@ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=false;
 const T=40,COLS=24,ROWS=15;
 let map=[],player={x:12,y:7,hp:100,max:100,level:1,xp:0,gold:25,kills:0,potions:3,name:'Nameless',hair:'#9c73c7',skin:'#d49b76',weapon:'Worn Blade'},enemies=[],loot=[],floor=1,room=1,keys={},lastMove=0,attackFlash=0;
+window.AbyssPlayer=player;
 let inventory=[{name:'Worn Blade',type:'Weapon',desc:'A reliable old blade.'},{name:'Traveler Coat',type:'Armor',desc:'Offers modest protection.'},{name:'Health Potion ×3',type:'Consumable',desc:'Restores 35 HP.'}];
 const $=id=>document.getElementById(id);
 function log(s){const el=$('log'),d=document.createElement('div');d.textContent=s;el.appendChild(d);el.scrollTop=el.scrollHeight;while(el.children.length>35)el.removeChild(el.firstChild)}
