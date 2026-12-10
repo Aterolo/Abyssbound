@@ -123,6 +123,14 @@ create policy "Party members see their party" on public.parties for select to au
 create policy "Members see their roster" on public.party_members for select to authenticated using(public.is_party_member(party_id));
 create policy "Members read party chat" on public.party_messages for select to authenticated using(public.is_party_member(party_id));
 create policy "Members send party chat" on public.party_messages for insert to authenticated with check(sender_id=auth.uid() and public.is_party_member(party_id));
+revoke all on function public.is_party_member(uuid) from public, anon;
+revoke all on function public.send_friend_request(text) from public, anon;
+revoke all on function public.my_incoming_requests() from public, anon;
+revoke all on function public.respond_friend_request(uuid,boolean) from public, anon;
+revoke all on function public.my_friends() from public, anon;
+revoke all on function public.create_party() from public, anon;
+revoke all on function public.join_party(text) from public, anon;
+revoke all on function public.my_party() from public, anon;
 grant execute on function public.is_party_member(uuid) to authenticated;
 grant execute on function public.send_friend_request(text) to authenticated;
 grant execute on function public.my_incoming_requests() to authenticated;
