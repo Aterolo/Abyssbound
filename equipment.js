@@ -7,7 +7,7 @@ const gearCatalog=[
  {id:'moonsteel',name:'Moonsteel Edge',slot:'Weapon',attack:7,defense:0,cost:90,desc:'A rare blade with a pale, cold shimmer.'},
  {id:'traveler',name:'Traveler Coat',slot:'Armor',attack:0,defense:0,cost:0,desc:'Light clothing. No damage reduction.'},
  {id:'cryptguard',name:'Cryptguard Mail',slot:'Armor',attack:0,defense:2,cost:55,desc:'Old grave-iron plates blunt incoming blows.'},
- {id:'wraithweave',name:'Wraithweave',slot:'Armor',attack:0,defense:3,cost:100,desc:'A spectral mantle that turns aside harm.'}
+ {id:'wraithweave',name:'Wraithweave',slot:'Armor',attack:0,defense:3,cost:100,desc:'A spectral mantle that turns aside harm.'},\n {id:'gravekeeper',name:'Gravekeeper Cleaver',slot:'Weapon',attack:11,defense:0,cost:0,desc:'A boss-forged blade, awarded for defeating the Gravekeeper.'},\n {id:'abyssplate',name:'Abyssal Plate',slot:'Armor',attack:0,defense:5,cost:0,desc:'Armor tempered in the heart of the abyss.'}
 ];
 let state={owned:['rustblade','traveler'],equipped:{Weapon:'rustblade',Armor:'traveler'}};
 try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')};state.owned=Array.isArray(state.owned)?state.owned:['rustblade','traveler'];state.equipped={...{Weapon:'rustblade',Armor:'traveler'},...(state.equipped||{})}}catch{}
@@ -15,7 +15,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function save(){localStorage.setItem(KEY,JSON.stringify(state));const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');if(raw.player){raw.player.weapon=gearCatalog.find(g=>g.id===state.equipped.Weapon)?.name||'Rusted Blade';localStorage.setItem('abyssbound-save',JSON.stringify(raw))}}
 function equipped(slot){return gearCatalog.find(g=>g.id===state.equipped[slot])||gearCatalog[0]}
-window.AbyssGear={attackBonus:()=>equipped('Weapon').attack,defenseBonus:()=>equipped('Armor').defense};
+window.AbyssGear={attackBonus:()=>equipped('Weapon').attack,defenseBonus:()=>equipped('Armor').defense,grantBossDrop:(floor)=>{const id=floor%10===0?'abyssplate':'gravekeeper';if(!state.owned.includes(id)){state.owned.push(id);const g=gearCatalog.find(x=>x.id===id);state.equipped[g.slot]=id;save();setTimeout(()=>alert('RARE BOSS DROP: '+g.name+' has been added and equipped!'),50)}else{const bonus=25+floor*3;if(window.AbyssPlayer)window.AbyssPlayer.gold+=bonus;const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');if(raw.player){raw.player.gold=(raw.player.gold||0)+bonus;localStorage.setItem('abyssbound-save',JSON.stringify(raw))}setTimeout(()=>alert('Duplicate boss relic converted into '+bonus+' shards.'),50)}}};
 function wallet(){const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');return raw.player?.gold??25}
 function setWallet(value){const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');raw.player=raw.player||{};raw.player.gold=value;if(window.AbyssPlayer)window.AbyssPlayer.gold=value;localStorage.setItem('abyssbound-save',JSON.stringify(raw));const el=$('gold');if(el)el.textContent=value}
 function render(){
