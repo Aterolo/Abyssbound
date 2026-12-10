@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<title>Abyssbound</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--bg:#100d18;--panel:#1b1625;--panel2:#241c31;--line:#49365d;--purple:#a66bdf;--gold:#e4bd72;--muted:#9a8da8;--text:#eee6f5;--red:#d96c78;--green:#78c99a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#342143 0%,#100d18 55%);color:var(--text);font-family:'VT323',monospace;font-size:21px;min-width:1050px;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:var(--text);background:#30243d;border:1px solid var(--line);padding:9px 14px;transition:.12s}button:hover{background:#49315e;border-color:var(--purple)}button:disabled{opacity:.4;cursor:not-allowed}
+.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#100d18e8}
+.logo{font:18px 'Press Start 2P';color:#d7b2fa;letter-spacing:-1px;text-shadow:3px 3px #44265e}.logo span{color:var(--gold)}
+.topright{display:flex;gap:18px;align-items:center;color:var(--gold)}.tiny{font-size:17px;color:var(--muted)}
+.shell{display:grid;grid-template-columns:220px minmax(600px,1fr) 260px;gap:16px;padding:16px 22px;max-width:1600px;margin:auto}
+.panel{background:linear-gradient(145deg,#211a2c,#17131f);border:1px solid var(--line);box-shadow:0 8px 28px #0005}
+.sidebar{padding:15px;height:fit-content}.section-label{font:9px 'Press Start 2P';color:var(--muted);margin:12px 0 10px}.nav{width:100%;display:block;text-align:left;margin:5px 0;background:transparent;border-color:transparent;padding:10px 12px}.nav.active{background:#38264b;border-color:#76539a;color:#e6c9ff}.nav b{display:inline-block;width:24px;color:var(--gold)}
+.main{min-width:0}.heading{display:flex;align-items:center;justify-content:space-between;margin:3px 0 12px}.heading h1{font:14px 'Press Start 2P';color:#e7d4f8;margin:0}.tag{font-size:16px;color:var(--gold);border:1px solid #80663c;padding:3px 8px}
+.gameframe{padding:10px;background:#0b0910;border:1px solid #5b416f;position:relative}.gamebar{display:flex;justify-content:space-between;padding:5px 2px 10px;color:var(--muted);font-size:18px}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#0b0a10;border:1px solid #30243d}
+.hud{display:flex;justify-content:space-between;gap:12px;padding:10px 2px 2px;align-items:center}.bars{display:flex;gap:12px;align-items:center}.bar{width:150px;height:13px;background:#392b3e;border:1px solid #715878}.bar i{height:100%;display:block;background:var(--red)}.bar.mana i{background:#7b83d9}.bar.xp i{background:#d0a75e}
+.controls{color:var(--muted);font-size:17px}.right{display:flex;flex-direction:column;gap:14px}.right .panel{padding:14px}.right h3{font:9px 'Press Start 2P';color:var(--gold);margin:0 0 12px}.statrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ffffff12}.statrow span:last-child{color:#e4c7ff}.log{height:165px;overflow:auto;font-size:18px;color:#c9bbd2;line-height:1.15}.log div{padding:2px 0}.quest{border-left:3px solid var(--purple);padding:4px 0 4px 10px;margin:9px 0}.quest strong{color:#e8d7f5}.muted{color:var(--muted)}.gold{color:var(--gold)}
+.overlay{position:fixed;inset:0;background:#08060ddd;display:none;align-items:center;justify-content:center;z-index:5}.dialog{width:720px;max-height:82vh;overflow:auto;padding:24px;background:#1b1625;border:2px solid #775393;box-shadow:0 0 60px #000}.dialog h2{font:13px 'Press Start 2P';color:#e2c6ff;margin:0 0 20px}.close{float:right}.gridcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.item{padding:12px;background:#241c31;border:1px solid var(--line);min-height:90px}.item strong{color:var(--gold);display:block}.item p{margin:5px 0;color:var(--muted)}.chatbox{height:280px;overflow:auto;background:#100d18;border:1px solid var(--line);padding:10px;margin-bottom:10px}.chatline{padding:3px}.chatline b{color:#c99cf0}.chatinput{display:flex;gap:8px}.chatinput input{flex:1;background:#100d18;border:1px solid var(--line);color:white;padding:8px}.notice{color:var(--muted);font-size:17px;line-height:1.2}.footer{text-align:center;color:#62566e;font-size:16px;padding:5px 0 22px}
+@media(max-width:1100px){body{min-width:1050px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">ABYSS<span>BOUND</span></div><div class="topright"><span>✦ <b id="gold">25</b> SHARDS</span><span>LEVEL <b id="level">1</b></span><span class="tiny">DESKTOP BUILD · ALPHA</span></div></header>
+<div class="shell">
+<aside class="panel sidebar">
+<div class="section-label">YOUR JOURNEY</div>
+<button class="nav active" data-page="game"><b>⚔</b> Dungeon</button>
+<button class="nav" data-page="character"><b>♙</b> Character</button>
+<button class="nav" data-page="inventory"><b>▣</b> Inventory</button>
+<button class="nav" data-page="missions"><b>✧</b> Missions</button>
+<div class="section-label">SOCIAL</div>
+<button class="nav" data-page="friends"><b>♧</b> Friends</button>
+<button class="nav" data-page="chat"><b>▤</b> Party Chat</button>
+<div class="section-label">SYSTEM</div>
+<button class="nav" data-page="settings"><b>⚙</b> Settings</button>
+<div style="margin-top:22px;border-top:1px solid var(--line);padding-top:12px"><div class="tiny">WANDERER</div><strong id="sideName">Nameless</strong><div class="tiny">The Hollowbound</div></div>
+</aside>
+<main class="main">
+<div class="heading"><h1 id="pageTitle">THE SUNKEN CATACOMBS</h1><span class="tag" id="floorTag">FLOOR 01</span></div>
+<section id="gamePage">
+<div class="gameframe"><div class="gamebar"><span>✦ EXPLORE · FIGHT · SURVIVE</span><span id="roomLabel">CHAMBER 01</span></div><canvas id="game" width="960" height="600"></canvas><div class="hud"><div class="bars"><span>HP</span><div class="bar"><i id="hpBar" style="width:100%"></i></div><span>MP</span><div class="bar mana"><i style="width:100%"></i></div><span>XP</span><div class="bar xp"><i id="xpBar" style="width:0%"></i></div></div><span class="gold" id="hpText">100 / 100</span></div></div>
+<div class="controls">MOVE <b>W A S D</b> / ARROWS &nbsp; · &nbsp; ATTACK <b>SPACE</b> &nbsp; · &nbsp; INTERACT <b>E</b> &nbsp; · &nbsp; POTION <b>Q</b></div>
+</section>
+<section id="contentPage" class="panel" style="display:none;padding:22px;min-height:500px"></section>
+</main>
+<aside class="right">
+<div class="panel"><h3>EXPEDITION</h3><div class="statrow"><span>Dungeon</span><span>Sunken Catacombs</span></div><div class="statrow"><span>Floor</span><span id="sideFloor">01</span></div><div class="statrow"><span>Enemies</span><span id="enemyCount">0</span></div><div class="statrow"><span>Party</span><span>Solo</span></div><button style="width:100%;margin-top:12px" id="newRun">NEW EXPEDITION</button></div>
+<div class="panel"><h3>MISSION</h3><div class="quest"><strong>Into the Dark</strong><div class="tiny">Defeat 5 creatures in the catacombs.</div><div class="gold" id="killCount">0 / 5 defeated</div></div><div class="tiny">REWARD · 40 XP · 15 SHARDS</div></div>
+<div class="panel"><h3>FIELD NOTES</h3><div class="log" id="log"><div>The catacombs breathe around you.</div><div>Find a way through the darkness.</div></div></div>
+<div class="panel"><h3>ONLINE FEATURES</h3><div class="notice">Friends, persistent chat, accounts, and live co-op are planned for the connected build. This first prototype is playable locally.</div></div>
+</aside>
+</div>
+<div class="footer">ABYSSBOUND ALPHA · A DESCENT INTO THE UNKNOWN</div>
+<div class="overlay" id="overlay"><div class="dialog"><button class="close" id="closeDialog">CLOSE ✕</button><div id="dialogContent"></div></div></div>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+ctx.imageSmoothingEnabled=false;
+const T=40,COLS=24,ROWS=15;
+let map=[],player={x:12,y:7,hp:100,max:100,level:1,xp:0,gold:25,kills:0,potions:3,name:'Nameless',hair:'#9c73c7',skin:'#d49b76',weapon:'Worn Blade'},enemies=[],loot=[],floor=1,room=1,keys={},lastMove=0,attackFlash=0;
+let inventory=[{name:'Worn Blade',type:'Weapon',desc:'A reliable old blade.'},{name:'Traveler Coat',type:'Armor',desc:'Offers modest protection.'},{name:'Health Potion ×3',type:'Consumable',desc:'Restores 35 HP.'}];
+const $=id=>document.getElementById(id);
+function log(s){const el=$('log'),d=document.createElement('div');d.textContent=s;el.appendChild(d);el.scrollTop=el.scrollHeight;while(el.children.length>35)el.removeChild(el.firstChild)}
+function generate(){map=Array.from({length:ROWS},(_,y)=>Array.from({length:COLS},(_,x)=>(x===0||y===0||x===COLS-1||y===ROWS-1)?1:0));for(let i=0;i<12;i++){let x=2+Math.floor(Math.random()*(COLS-4)),y=2+Math.floor(Math.random()*(ROWS-4));if(Math.abs(x-player.x)>2||Math.abs(y-player.y)>2){map[y][x]=1; if(Math.random()>.5&&x+1<COLS-1)map[y][x+1]=1}}map[7][12]=0;enemies=[];loot=[];let n=4+floor;for(let i=0;i<n;i++){let x,y;do{x=1+Math.floor(Math.random()*(COLS-2));y=1+Math.floor(Math.random()*(ROWS-2))}while(map[y][x]|| (Math.abs(x-player.x)+Math.abs(y-player.y)<4)||enemies.some(e=>e.x===x&&e.y===y));enemies.push({x,y,hp:25+floor*5,max:25+floor*5,kind:Math.random()>.72?'wraith':'crawler',cool:0})} $('enemyCount').textContent=enemies.length;draw()}
+function draw(){ctx.fillStyle='#0c0a11';ctx.fillRect(0,0,canvas.width,canvas.height);for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){let px=x*T,py=y*T;if(map[y][x]){ctx.fillStyle='#30243a';ctx.fillRect(px,py,T,T);ctx.fillStyle='#45334f';ctx.fillRect(px+2,py+2,T-4,5);ctx.fillStyle='#1b1723';ctx.fillRect(px+3,py+10,T-6,T-13)}else{ctx.fillStyle=(x+y)%2?'#17131e':'#1a1521';ctx.fillRect(px,py,T,T);ctx.fillStyle='#211a29';ctx.fillRect(px+7,py+8,2,2)}} 
+// torches
+for(let x of [2,21]){ctx.fillStyle='#684b37';ctx.fillRect(x*T+17,2*T+9,6,22);ctx.fillStyle='#f0a85d';ctx.fillRect(x*T+16,2*T+2,8,9);ctx.fillStyle='#f8d58a';ctx.fillRect(x*T+18,2*T+4,4,5)}
+for(const l of loot){ctx.fillStyle='#e4bd72';ctx.fillRect(l.x*T+13,l.y*T+13,14,14);ctx.fillStyle='#fff0b2';ctx.fillRect(l.x*T+17,l.y*T+17,6,6)}
+for(const e of enemies){ctx.fillStyle=e.kind==='wraith'?'#9c70c7':'#a64e63';ctx.fillRect(e.x*T+9,e.y*T+10,22,23);ctx.fillStyle='#f5d7ff';ctx.fillRect(e.x*T+13,e.y*T+16,4,4);ctx.fillRect(e.x*T+23,e.y*T+16,4,4);ctx.fillStyle='#6b3a62';ctx.fillRect(e.x*T+12,e.y*T+31,5,5);ctx.fillRect(e.x*T+24,e.y*T+31,5,5);ctx.fillStyle='#4a293f';ctx.fillRect(e.x*T+8,e.y*T+5,24,4);ctx.fillStyle='#d86b78';ctx.fillRect(e.x*T+9,e.y*T+2,22*(e.hp/e.max),3)}
+// player
+let px=player.x*T,py=player.y*T;ctx.fillStyle='#0008';ctx.fillRect(px+8,py+32,24,5);ctx.fillStyle=player.hair;ctx.fillRect(px+10,py+6,20,9);ctx.fillStyle=player.skin;ctx.fillRect(px+12,py+13,16,13);ctx.fillStyle='#60406f';ctx.fillRect(px+9,py+25,22,12);ctx.fillStyle='#d8c3e8';ctx.fillRect(px+15,py+17,3,3);ctx.fillRect(px+23,py+17,3,3);ctx.fillStyle='#b6a2c9';ctx.fillRect(px+5,py+27,5,12);ctx.fillRect(px+30,py+27,5,12);if(attackFlash>0){ctx.strokeStyle='#f5d58a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(px+20,py+20,32,-.8,.9);ctx.stroke();attackFlash--}
+$('hpBar').style.width=(player.hp/player.max*100)+'%';$('hpText').textContent=player.hp+' / '+player.max;$('xpBar').style.width=(player.xp/100*100)+'%';$('gold').textContent=player.gold;$('level').textContent=player.level;$('killCount').textContent=player.kills+' / 5 defeated';$('enemyCount').textContent=enemies.length;$('sideFloor').textContent=String(floor).padStart(2,'0');$('floorTag').textContent='FLOOR '+String(floor).padStart(2,'0');$('roomLabel').textContent='CHAMBER '+String(room).padStart(2,'0')}
+function blocked(x,y){return x<1||y<1||x>=COLS-1||y>=ROWS-1||map[y][x]===1}
+function move(dx,dy){let x=player.x+dx,y=player.y+dy;if(blocked(x,y))return;let e=enemies.find(e=>e.x===x&&e.y===y);if(e){attack(e);return}player.x=x;player.y=y;let l=loot.findIndex(l=>l.x===x&&l.y===y);if(l>=0){player.gold+=loot[l].gold;log('Collected '+loot[l].gold+' shards.');loot.splice(l,1)}draw()}
+function attack(e){let dmg=12+player.level*3;e.hp-=dmg;attackFlash=5;log('You strike a '+e.kind+' for '+dmg+' damage.');if(e.hp<=0){enemies=enemies.filter(v=>v!==e);player.kills++;player.xp+=20;let g=5+Math.floor(Math.random()*9);loot.push({x:e.x,y:e.y,gold:g});log('Creature defeated. '+g+' shards dropped.');if(player.xp>=100){player.xp-=100;player.level++;player.max+=10;player.hp=player.max;log('LEVEL UP! You reached level '+player.level+'.')}}else{player.hp=Math.max(0,player.hp-4);if(player.hp===0){player.hp=1;log('You stagger back, barely alive. Use a potion with Q.')}}draw()}
+function interact(){let l=loot.findIndex(l=>Math.abs(l.x-player.x)+Math.abs(l.y-player.y)<=1);if(l>=0){player.gold+=loot[l].gold;loot.splice(l,1);log('You gathered the dropped shards.')}else if(enemies.length===0){floor++;room++;player.hp=Math.min(player.max,player.hp+20);player.x=12;player.y=7;generate();log('You descend to floor '+floor+'.')}else log('The passage is sealed. Defeat every creature first.');draw()}
+function potion(){if(player.potions>0&&player.hp<player.max){player.potions--;player.hp=Math.min(player.max,player.hp+35);log('You drink a health potion.');draw()}else log(player.potions?'You are already at full health.':'No potions left.')}
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.repeat)return;let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')move(0,-1);if(k==='s'||k==='arrowdown')move(0,1);if(k==='a'||k==='arrowleft')move(-1,0);if(k==='d'||k==='arrowright')move(1,0);if(k===' ') {let e=enemies.find(v=>Math.abs(v.x-player.x)+Math.abs(v.y-player.y)<=1);if(e)attack(e);else log('No enemy in reach.')}if(k==='e')interact();if(k==='q')potion()});
+function openDialog(html){$('dialogContent').innerHTML=html;$('overlay').style.display='flex'}$('closeDialog').onclick=()=>$('overlay').style.display='none';$('overlay').onclick=e=>{if(e.target===$('overlay'))$('overlay').style.display='none'};
+function page(name){document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('gamePage').style.display=name==='game'?'block':'none';$('contentPage').style.display=name==='game'?'none':'block';const p=$('contentPage');const pages={
+character:['CHARACTER',`<h2>WANDERER APPEARANCE</h2><p class="notice">Shape your adventurer. Your choices are saved on this computer in this prototype.</p><div class="gridcards"><div class="item"><strong>NAME</strong><input id="charName" value="${player.name}" maxlength="16" style="background:#100d18;color:white;border:1px solid #49365d;padding:7px;width:100%"></div><div class="item"><strong>HAIR COLOR</strong><input id="hairColor" type="color" value="${player.hair}"></div><div class="item"><strong>SKIN TONE</strong><input id="skinColor" type="color" value="${player.skin}"></div></div><p><button id="saveChar">SAVE APPEARANCE</button></p><div class="notice">More hairstyles, outfits, armor, capes, masks, wings, auras, and titles will be added as the creator grows.</div>`],
+inventory:['INVENTORY',`<h2>YOUR PACK</h2><div class="gridcards">${inventory.map(i=>'<div class="item"><strong>'+i.name+'</strong><div class="tiny">'+i.type+'</div><p>'+i.desc+'</p></div>').join('')}</div><p class="notice">Equipment slots and persistent cloud inventory will be connected in a later stage.</p>`],
+missions:['MISSIONS',`<h2>AVAILABLE EXPEDITIONS</h2><div class="gridcards"><div class="item"><strong>THE SUNKEN CATACOMBS</strong><p>Clear the chamber and descend deeper.</p><span class="gold">40 XP · 15 SHARDS</span><p><button id="startMission">ENTER DUNGEON</button></p></div><div class="item"><strong>THE WRAITH'S DEN</strong><p>Hunt the specter haunting the ruins.</p><span class="muted">Unlocks at level 3</span></div><div class="item"><strong>CO-OP: THE ABYSSAL GATE</strong><p>A party mission built for friends.</p><span class="muted">Online co-op coming later</span></div></div>`],
+friends:['FRIENDS',`<h2>YOUR FRIENDS</h2><p class="notice">The online friend list will connect to player accounts once the backend is configured.</p><div class="item"><strong>FRIEND SYSTEM</strong><p>Search by username · Send requests · Accept invites · See online status</p></div><p><input placeholder="Search username (online version)" disabled style="background:#100d18;color:#aaa;border:1px solid #49365d;padding:9px;width:280px"><button disabled>SEARCH</button></p>`],
+chat:['PARTY CHAT',`<h2>MESSAGES</h2><div class="chatbox" id="chatMessages"><div class="chatline"><b>System:</b> Welcome to the Abyssbound chat preview.</div><div class="chatline muted">Online persistent chat will be enabled after backend setup.</div></div><div class="chatinput"><input id="chatText" placeholder="Type a local preview message..."><button id="sendChat">SEND</button></div><p class="notice">This preview is local only. Real messages between friends, saved history, and offline messaging require the connected service.</p>`],
+settings:['SETTINGS',`<h2>GAME SETTINGS</h2><div class="item"><strong>CONTROLS</strong><p>WASD / Arrow keys: Move · Space: Attack · E: Interact · Q: Potion</p></div><div class="item"><strong>LOCAL SAVE</strong><p>Your prototype progress is saved in this browser on this computer.</p><button id="saveNow">SAVE NOW</button> <button id="resetSave">RESET LOCAL SAVE</button></div><p class="notice">Cloud accounts and cross-device saves are not active yet.</p>`]
+};$('pageTitle').textContent=pages[name][0];p.innerHTML=pages[name][1];if(name==='character'){$('saveChar').onclick=()=>{player.name=$('charName').value.trim()||'Nameless';player.hair=$('hairColor').value;player.skin=$('skinColor').value;$('sideName').textContent=player.name;draw();save();log('Appearance saved.')}}if(name==='missions')$('startMission').onclick=()=>{page('game');floor=1;room++;player.x=12;player.y=7;generate();log('You enter the Sunken Catacombs.')}if(name==='chat')$('sendChat').onclick=()=>{let v=$('chatText').value.trim();if(!v)return;let d=document.createElement('div');d.className='chatline';d.innerHTML='<b>You:</b> '+escapeHtml(v);$('chatMessages').appendChild(d);$('chatText').value='';$('chatMessages').scrollTop=$('chatMessages').scrollHeight}if(name==='settings'){$('saveNow').onclick=()=>{save();log('Progress saved on this computer.')} $('resetSave').onclick=()=>{if(confirm('Reset local progress?')){localStorage.removeItem('abyssbound-save');location.reload()}}}}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>page(b.dataset.page));$('newRun').onclick=()=>{floor=1;room++;player.hp=player.max;player.x=12;player.y=7;generate();log('A new expedition begins.')};
+function save(){localStorage.setItem('abyssbound-save',JSON.stringify({player,inventory,floor,room}))}
+function load(){try{let s=JSON.parse(localStorage.getItem('abyssbound-save'));if(s){Object.assign(player,s.player);inventory=s.inventory||inventory;floor=s.floor||1;room=s.room||1;$('sideName').textContent=player.name}}catch(e){}}
+load();generate();setInterval(save,10000);window.addEventListener('beforeunload',save);
+})();
+</script>
+</body>
+</html>
