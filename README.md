@@ -8,7 +8,9 @@ Open `index.html` in a desktop browser, or enable GitHub Pages for this reposito
 ## Current prototype
 - Top-down dungeon exploration with randomly generated chambers.
 - Keyboard movement, melee combat, enemies, drops, health potions, XP, and leveling.
-- Character appearance controls.
+- Character Forge with selectable hairstyles, colors, outfits, accessories, and titles.
+- Equipment armory with shard purchases, weapon attack bonuses, and armor damage reduction.
+- Boss encounters every five floors, with named bosses, an enraged second phase, retaliation attacks, a dedicated health bar, and rare boss gear/title rewards.
 - Inventory, mission, friends, party-chat, and settings screens.
 - Local browser autosave using `localStorage`.
 
