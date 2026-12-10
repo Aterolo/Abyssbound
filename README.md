@@ -1,36 +1,35 @@
 # Abyssbound
 
-A dark-fantasy, pixel-art roguelike prototype for **desktop browsers**.
+A desktop-first, dark fantasy roguelike with a hand-built 16-bit pixel-art direction inspired by classic handheld-era RPGs.
 
-## Run it
-Open `index.html` in a desktop browser, or enable GitHub Pages for this repository (Settings → Pages → Deploy from a branch → `main` → `/ (root)`). The game is also packaged as a single-file build: its scripts and visual styling are embedded, with no external font or script downloads, so it can run from a `blob:` tab when the browser allows storage for that tab.
+## Run the game
 
-## Current prototype
-- Top-down dungeon exploration with randomly generated chambers.
-- Keyboard movement, melee combat, enemies, drops, health potions, XP, and leveling.
-- Character Forge with selectable hairstyles, colors, outfits, accessories, and titles.
-- Equipment armory with shard purchases, weapon attack bonuses, and armor damage reduction.
-- Boss encounters every five floors, with named bosses, an enraged second phase, retaliation attacks, a dedicated health bar, and rare boss gear/title rewards.\n- Randomized floor-scaled weapon and armor drops with Common, Uncommon, Rare, and Epic tiers; collect drops from the dungeon floor and equip them in Inventory. Deeper floors improve drop odds and stats.\n- Repeatable bounty reward every five creature defeats: 40 XP and 15 shards.
-- Inventory, mission, friends, party-chat, and settings screens.
-- Local browser autosave using `localStorage`.
+- Open `index.html` in a desktop browser.
+- For the complete repository as a ZIP, use GitHub's **Code → Download ZIP**.
+- The main game is a single HTML file. Its CSS and JavaScript are embedded; it does not load local script files or external fonts. It includes a storage fallback for restrictive `blob:` tabs.
+- Keyboard controls: WASD / arrows to move, Space to attack, E to descend/interact, Q to drink a potion.
 
-## Controls
-- Move: WASD or arrow keys
-- Attack: Space (or move into an enemy)
-- Interact / descend: E
-- Use health potion: Q
+## Accounts and online features
 
-## Important status
-This is the first **local playable prototype**. Local saves stay in the same browser profile on the same computer; they are not cloud accounts. The friends list, cross-device accounts, persistent online chat, party invites, and live co-op are interface placeholders until a backend is configured.
+Abyssbound uses Supabase for real accounts and shared social data. The repository does not contain a live backend project or credentials, so online registration cannot work until you connect your own Supabase project.
 
-## Online backend plan
-The planned backend is Supabase:
-1. Supabase Auth for accounts (never store raw passwords in game tables).
-2. PostgreSQL tables with Row Level Security for profiles, friend requests, parties, party membership, and chat.
-3. Supabase Realtime for online chat and presence.
-4. A small authoritative game-session service will be needed for synchronized co-op combat; the static GitHub Pages site alone cannot host live multiplayer sessions.
+1. Create a Supabase project.
+2. Open **SQL Editor** and run all of `supabase/schema.sql`.
+3. In **Project Settings → API**, copy the Project URL and the public anon/publishable key. Never use a service-role or secret key in the browser.
+4. Open the game. On the startup screen, paste the URL and public key, then register with an email, password, and unique username.
+5. If email confirmation is enabled, confirm the email before logging in.
 
-See `supabase/schema.sql` for the initial database schema. Do not put a Supabase service-role key in browser code. Only the project's public anon/publishable key belongs in the frontend, protected by RLS.
+Once connected, the game supports Supabase Auth registration/login, persistent player usernames, username search, friend requests and acceptance, party creation and invite codes (up to four players), and party chat stored in PostgreSQL. Chat refreshes while its page is open.
 
-## Desktop-first
-The game is designed for a computer with a keyboard. Mobile support is not a project requirement.
+Offline mode is available with a chosen local username, but it is a local profile only: it cannot search for friends or use shared party chat. It is not a cloud account.
+
+## Security notes
+
+- Passwords are handled by Supabase Auth; the game never writes raw passwords to its own tables.
+- RLS protects profiles, friend requests, friendships, parties, party membership, and messages.
+- Social RPC functions are restricted to authenticated users.
+- Do not publish a service-role key.
+
+## Current limits
+
+The game is still an alpha. Online identity, friend requests, parties, and persistent party chat are connected through Supabase after setup. This build does **not** synchronize dungeon combat between players yet; a separate authoritative multiplayer game server is required for true co-op missions. No online service can be activated until the project owner supplies their own Supabase URL and public key.
