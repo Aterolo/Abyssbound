@@ -106,6 +106,9 @@ begin
  select pa.* into p from public.parties pa join public.party_members pm on pm.party_id=pa.id where pm.user_id=auth.uid() limit 1;
  return p;
 end $$;
+create or replace function public.is_party_member(target_party uuid) returns boolean language sql stable security definer set search_path=public as $
+ select exists(select 1 from public.party_members where party_id=target_party and user_id=auth.uid())
+$;
 alter table public.profiles enable row level security;
 alter table public.friend_requests enable row level security;
 alter table public.friendships enable row level security;
@@ -116,10 +119,11 @@ create policy "Authenticated users can find public player names" on public.profi
 create policy "Users update their own profile" on public.profiles for update to authenticated using(id=auth.uid()) with check(id=auth.uid());
 create policy "Users read their sent or received requests" on public.friend_requests for select to authenticated using(sender_id=auth.uid() or receiver_id=auth.uid());
 create policy "Users read their friendships" on public.friendships for select to authenticated using(user_low=auth.uid() or user_high=auth.uid());
-create policy "Party members see their party" on public.parties for select to authenticated using(exists(select 1 from public.party_members m where m.party_id=id and m.user_id=auth.uid()));
-create policy "Members see their roster" on public.party_members for select to authenticated using(exists(select 1 from public.party_members m where m.party_id=party_id and m.user_id=auth.uid()));
-create policy "Members read party chat" on public.party_messages for select to authenticated using(exists(select 1 from public.party_members m where m.party_id=party_messages.party_id and m.user_id=auth.uid()));
-create policy "Members send party chat" on public.party_messages for insert to authenticated with check(sender_id=auth.uid() and exists(select 1 from public.party_members m where m.party_id=party_messages.party_id and m.user_id=auth.uid()));
+create policy "Party members see their party" on public.parties for select to authenticated using(public.is_party_member(id));
+create policy "Members see their roster" on public.party_members for select to authenticated using(public.is_party_member(party_id));
+create policy "Members read party chat" on public.party_messages for select to authenticated using(public.is_party_member(party_id));
+create policy "Members send party chat" on public.party_messages for insert to authenticated with check(sender_id=auth.uid() and public.is_party_member(party_id));
+grant execute on function public.is_party_member(uuid) to authenticated;
 grant execute on function public.send_friend_request(text) to authenticated;
 grant execute on function public.my_incoming_requests() to authenticated;
 grant execute on function public.respond_friend_request(uuid,boolean) to authenticated;
