@@ -3,7 +3,7 @@
 A dark-fantasy, pixel-art roguelike prototype for **desktop browsers**.
 
 ## Run it
-Open `index.html` in a desktop browser, or enable GitHub Pages for this repository (Settings → Pages → Deploy from a branch → `main` → `/ (root)`).
+Open `index.html` in a desktop browser, or enable GitHub Pages for this repository (Settings → Pages → Deploy from a branch → `main` → `/ (root)`). The game is also packaged as a single-file build: its scripts and visual styling are embedded, with no external font or script downloads, so it can run from a `blob:` tab when the browser allows storage for that tab.
 
 ## Current prototype
 - Top-down dungeon exploration with randomly generated chambers.
