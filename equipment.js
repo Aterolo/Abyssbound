@@ -17,7 +17,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state));const raw=JSON.p
 function equipped(slot){return gearCatalog.find(g=>g.id===state.equipped[slot])||gearCatalog[0]}
 window.AbyssGear={attackBonus:()=>equipped('Weapon').attack,defenseBonus:()=>equipped('Armor').defense};
 function wallet(){const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');return raw.player?.gold??25}
-function setWallet(value){const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');raw.player=raw.player||{};raw.player.gold=value;localStorage.setItem('abyssbound-save',JSON.stringify(raw));const el=$('gold');if(el)el.textContent=value}
+function setWallet(value){const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');raw.player=raw.player||{};raw.player.gold=value;if(window.AbyssPlayer)window.AbyssPlayer.gold=value;localStorage.setItem('abyssbound-save',JSON.stringify(raw));const el=$('gold');if(el)el.textContent=value}
 function render(){
  const p=$('contentPage');if(!p||!p.closest('main')||$('gamePage').style.display!=='none')return;
  const owned=state.owned.map(id=>gearCatalog.find(g=>g.id===id)).filter(Boolean);
