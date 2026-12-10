@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#100d18">
 <title>Abyssbound</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
 :root{--bg:#100d18;--panel:#1b1625;--panel2:#241c31;--line:#49365d;--purple:#a66bdf;--gold:#e4bd72;--muted:#9a8da8;--text:#eee6f5;--red:#d96c78;--green:#78c99a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#342143 0%,#100d18 55%);color:var(--text);font-family:'VT323',monospace;font-size:21px;min-width:1050px;min-height:100vh}
 button,input{font:inherit}button{cursor:pointer;color:var(--text);background:#30243d;border:1px solid var(--line);padding:9px 14px;transition:.12s}button:hover{background:#49315e;border-color:var(--purple)}button:disabled{opacity:.4;cursor:not-allowed}
@@ -23,6 +23,36 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background
 .controls{color:var(--muted);font-size:17px}.right{display:flex;flex-direction:column;gap:14px}.right .panel{padding:14px}.right h3{font:9px 'Press Start 2P';color:var(--gold);margin:0 0 12px}.statrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ffffff12}.statrow span:last-child{color:#e4c7ff}.log{height:165px;overflow:auto;font-size:18px;color:#c9bbd2;line-height:1.15}.log div{padding:2px 0}.quest{border-left:3px solid var(--purple);padding:4px 0 4px 10px;margin:9px 0}.quest strong{color:#e8d7f5}.muted{color:var(--muted)}.gold{color:var(--gold)}
 .overlay{position:fixed;inset:0;background:#08060ddd;display:none;align-items:center;justify-content:center;z-index:5}.dialog{width:720px;max-height:82vh;overflow:auto;padding:24px;background:#1b1625;border:2px solid #775393;box-shadow:0 0 60px #000}.dialog h2{font:13px 'Press Start 2P';color:#e2c6ff;margin:0 0 20px}.close{float:right}.gridcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.item{padding:12px;background:#241c31;border:1px solid var(--line);min-height:90px}.item strong{color:var(--gold);display:block}.item p{margin:5px 0;color:var(--muted)}.chatbox{height:280px;overflow:auto;background:#100d18;border:1px solid var(--line);padding:10px;margin-bottom:10px}.chatline{padding:3px}.chatline b{color:#c99cf0}.chatinput{display:flex;gap:8px}.chatinput input{flex:1;background:#100d18;border:1px solid var(--line);color:white;padding:8px}.notice{color:var(--muted);font-size:17px;line-height:1.2}.footer{text-align:center;color:#62566e;font-size:16px;padding:5px 0 22px}
 @media(max-width:1100px){body{min-width:1050px}}
+
+/* Classic 16-bit RPG presentation */
+:root{--bg:#101b24;--panel:#172b35;--panel2:#203b45;--line:#49636a;--purple:#a5c7b5;--gold:#e8c879;--muted:#9bb0a9;--text:#f2ead5;--red:#d86d67;--green:#82bd8d}
+body{min-width:1120px;background:#101b24 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2315222a' d='M0 0h6v6H0zM6 6h6v6H6z'/%3E%3C/svg%3E");font-family:'Courier New',monospace;font-size:14px;letter-spacing:.2px}
+.top{height:76px;padding:0 32px;background:#182e36;border-bottom:4px solid #0b171d;box-shadow:0 4px 0 #314b50}
+.logo{font:bold 25px 'Courier New',monospace;letter-spacing:3px;color:#f4e7c3;text-shadow:3px 3px #526e66,-1px -1px #101b24}.logo span{color:#e5c16e}
+.topright{font-weight:bold;letter-spacing:1px;gap:22px}.shell{grid-template-columns:205px minmax(600px,1fr) 245px;gap:14px;padding:20px 24px;max-width:1680px}
+.panel{background:#203943;border:3px solid #0c1a20;box-shadow:inset 0 0 0 2px #47616a,5px 5px 0 #0a1419;border-radius:2px}
+.sidebar{padding:14px;background:#1b333d}.section-label{font:bold 10px 'Courier New',monospace;letter-spacing:2px;color:#d4b96e;margin:15px 0 12px}
+.nav{font:bold 14px 'Courier New',monospace;color:#d8e0d2;border:2px solid transparent;margin:4px 0;padding:12px 10px}.nav:hover{background:#2d4a50;border-color:#6d8980}.nav.active{background:#d7c58e;color:#1a2d32;border:2px solid #f2dfa5;box-shadow:inset -3px -3px #a58c58,2px 2px 0 #0a171b}.nav b{color:inherit}
+.heading{margin:4px 0 15px}.heading h1{font:bold 17px 'Courier New',monospace;letter-spacing:2px;color:#f0dfad;text-shadow:2px 2px #263b3e}
+.tag{font:bold 12px 'Courier New',monospace;background:#2c494e;color:#f3d98e;border:2px solid #8c815e;padding:6px 10px}
+.gameframe{padding:12px;background:#172a31;border:3px solid #0b171c;box-shadow:inset 0 0 0 2px #58716d,5px 5px 0 #091318}
+.gamebar{font:bold 12px 'Courier New',monospace;letter-spacing:1px;color:#c5c6a4;padding:4px 3px 10px}
+canvas{border:3px solid #64766a;outline:3px solid #0b171c;outline-offset:2px;image-rendering:pixelated}
+.hud{margin-top:8px;background:#213a43;border:2px solid #526b68;padding:10px 9px;font-weight:bold}
+.bar{height:14px;border:2px solid #82918a;background:#18272b}.bar i{background:linear-gradient(90deg,#b94d4c,#e88a70)}.bar.mana i{background:linear-gradient(90deg,#4d83ac,#83c4d0)}.bar.xp i{background:linear-gradient(90deg,#c49b4e,#f0d47d)}
+.boss-hud{background:#2b2735;border:2px solid #a36b73}.boss-hud strong{font:bold 11px 'Courier New',monospace;letter-spacing:1px}
+.controls{margin-top:10px;padding:9px 12px;background:#1b3038;border:2px solid #405c5e;color:#b7c6b6;font-size:12px;font-weight:bold;letter-spacing:.5px}
+.right{gap:13px}.right .panel{padding:14px;background:#1b333d}.right h3{font:bold 11px 'Courier New',monospace;letter-spacing:2px;color:#e4c779;border-bottom:2px solid #536b65;padding-bottom:9px}
+.statrow{font-size:13px;padding:7px 0;border-bottom:1px dashed #4b6361}.statrow span:last-child{color:#f1d99a;font-weight:bold}
+button{font:bold 13px 'Courier New',monospace;letter-spacing:.5px;color:#1a2a2e;background:#d7c58e;border:2px solid #f0dfa9;box-shadow:inset -3px -3px #a68e5d,2px 2px 0 #0b171b;padding:9px 12px}
+button:hover{background:#f1dda0;border-color:#fff0c0;transform:translate(-1px,-1px)}button:active{transform:translate(1px,1px);box-shadow:none}
+.log{font-size:13px;line-height:1.35;color:#d3d7c6}.log div{border-bottom:1px dotted #405955;padding:4px 0}
+.quest{border-left:4px solid #d6bd76;background:#253f46;padding:9px;margin:10px 0}
+.overlay{background:#091319ef}.dialog{background:#203943;border:4px solid #c4b27b;box-shadow:8px 8px 0 #060d10;width:760px}.dialog h2{font:bold 15px 'Courier New',monospace;color:#f0d88f;letter-spacing:2px}
+.gridcards{gap:12px}.item{background:#29454b;border:2px solid #61766b;box-shadow:3px 3px 0 #0d1b20;padding:13px}.item strong{color:#f0d58c}
+input,select{font-family:'Courier New',monospace!important}.chatbox{background:#172a31;border:2px solid #61766b}.chatinput input{background:#14272d;border:2px solid #61766b;color:#f4ecd7}
+.notice{font-size:13px;line-height:1.45;color:#c1cfc0}.tiny{font-size:12px;color:#a9bbb0}.footer{font-size:11px;letter-spacing:2px;color:#718982;padding:10px 0 24px}
+@media(max-width:1200px){.shell{grid-template-columns:180px minmax(550px,1fr) 220px;gap:10px;padding:12px}body{min-width:1050px}}
 </style>
 </head>
 <body>
@@ -58,6 +88,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background
 </div>
 <div class="footer">ABYSSBOUND ALPHA · A DESCENT INTO THE UNKNOWN</div>
 <div class="overlay" id="overlay"><div class="dialog"><button class="close" id="closeDialog">CLOSE ✕</button><div id="dialogContent"></div></div></div>
+<script>(()=>{try{const k='__abyssbound_storage_test__';window.localStorage.setItem(k,'1');window.localStorage.removeItem(k)}catch(e){let mem={};try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null,setItem:(k,v)=>{mem[k]=String(v)},removeItem:k=>{delete mem[k]},clear:()=>{mem={}}}})}catch(_){}}})();</script>
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
@@ -69,14 +100,18 @@ let inventory=[{name:'Worn Blade',type:'Weapon',desc:'A reliable old blade.'},{n
 const $=id=>document.getElementById(id);
 function log(s){const el=$('log'),d=document.createElement('div');d.textContent=s;el.appendChild(d);el.scrollTop=el.scrollHeight;while(el.children.length>35)el.removeChild(el.firstChild)}
 function generate(){map=Array.from({length:ROWS},(_,y)=>Array.from({length:COLS},(_,x)=>(x===0||y===0||x===COLS-1||y===ROWS-1)?1:0));for(let i=0;i<12;i++){let x=2+Math.floor(Math.random()*(COLS-4)),y=2+Math.floor(Math.random()*(ROWS-4));if(Math.abs(x-player.x)>2||Math.abs(y-player.y)>2){map[y][x]=1; if(Math.random()>.5&&x+1<COLS-1)map[y][x+1]=1}}map[7][12]=0;enemies=[];loot=[];let n=4+floor;for(let i=0;i<n;i++){let x,y;do{x=1+Math.floor(Math.random()*(COLS-2));y=1+Math.floor(Math.random()*(ROWS-2))}while(map[y][x]|| (Math.abs(x-player.x)+Math.abs(y-player.y)<4)||enemies.some(e=>e.x===x&&e.y===y));enemies.push({x,y,hp:25+floor*5,max:25+floor*5,kind:Math.random()>.72?'wraith':'crawler',cool:0})};if(floor%5===0){let bx=20,by=7;while(map[by][bx]||enemies.some(e=>e.x===bx&&e.y===by)){by=2+Math.floor(Math.random()*11);bx=18+Math.floor(Math.random()*4)}enemies.push({x:bx,y:by,hp:220+floor*18,max:220+floor*18,kind:'boss',cool:0,phase:1,hits:0,name:floor===5?'THE GRAVEKEEPER':floor===10?'THE WRAITH LORD':'THE ABYSSAL TYRANT'}) ;log('A BOSS STIRS IN THIS CHAMBER...')} $('enemyCount').textContent=enemies.length;draw()}
-function draw(){const boss=enemies.find(e=>e.kind==='boss');const bs=$('bossStatus');if(bs)bs.textContent=boss?boss.name+' · '+Math.ceil(boss.hp/boss.max*100)+'%':'None';const bh=$('bossHud');if(bh){bh.style.display=boss?'block':'none';if(boss){$('bossName').textContent=boss.name+(boss.phase===2?' · ENRAGED':'');$('bossBar').style.width=(boss.hp/boss.max*100)+'%'}}ctx.fillStyle='#0c0a11';ctx.fillRect(0,0,canvas.width,canvas.height);for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){let px=x*T,py=y*T;if(map[y][x]){ctx.fillStyle='#30243a';ctx.fillRect(px,py,T,T);ctx.fillStyle='#45334f';ctx.fillRect(px+2,py+2,T-4,5);ctx.fillStyle='#1b1723';ctx.fillRect(px+3,py+10,T-6,T-13)}else{ctx.fillStyle=(x+y)%2?'#17131e':'#1a1521';ctx.fillRect(px,py,T,T);ctx.fillStyle='#211a29';ctx.fillRect(px+7,py+8,2,2)}} 
-// torches
-for(let x of [2,21]){ctx.fillStyle='#684b37';ctx.fillRect(x*T+17,2*T+9,6,22);ctx.fillStyle='#f0a85d';ctx.fillRect(x*T+16,2*T+2,8,9);ctx.fillStyle='#f8d58a';ctx.fillRect(x*T+18,2*T+4,4,5)}
-for(const l of loot){ctx.fillStyle=l.item?({Common:'#b9b2c4',Uncommon:'#79c99a',Rare:'#72a9ed',Epic:'#c58aff',Legendary:'#f0bd65'}[l.item.rarity]||'#e4bd72'):'#e4bd72';ctx.fillRect(l.x*T+11,l.y*T+11,18,18);ctx.fillStyle='#fff0b2';ctx.fillRect(l.x*T+17,l.y*T+17,6,6)}
-for(const e of enemies){if(e.kind==='boss'){let bx=e.x*T,by=e.y*T;ctx.fillStyle='#160d20';ctx.fillRect(bx+3,by+5,34,34);ctx.fillStyle=e.phase===2?'#b84d78':'#713b91';ctx.fillRect(bx+5,by+3,30,31);ctx.fillStyle='#d8b7ff';ctx.fillRect(bx+10,by+11,6,6);ctx.fillRect(bx+24,by+11,6,6);ctx.fillStyle='#2a172f';ctx.fillRect(bx+14,by+23,12,5);ctx.fillStyle='#e4bd72';ctx.fillRect(bx+1,by,38,4);ctx.fillStyle='#d86b78';ctx.fillRect(bx+2,by+1,36*(e.hp/e.max),2);ctx.fillStyle='#d7b2fa';ctx.fillRect(bx+3,by-5,7,5);ctx.fillRect(bx+30,by-5,7,5)}else{ctx.fillStyle=e.kind==='wraith'?'#9c70c7':'#a64e63';ctx.fillRect(e.x*T+9,e.y*T+10,22,23);ctx.fillStyle='#f5d7ff';ctx.fillRect(e.x*T+13,e.y*T+16,4,4);ctx.fillRect(e.x*T+23,e.y*T+16,4,4);ctx.fillStyle='#6b3a62';ctx.fillRect(e.x*T+12,e.y*T+31,5,5);ctx.fillRect(e.x*T+24,e.y*T+31,5,5);ctx.fillStyle='#4a293f';ctx.fillRect(e.x*T+8,e.y*T+5,24,4);ctx.fillStyle='#d86b78';ctx.fillRect(e.x*T+9,e.y*T+2,22*(e.hp/e.max),3)}}
-// player
-let px=player.x*T,py=player.y*T;ctx.fillStyle='#0008';ctx.fillRect(px+8,py+32,24,5);ctx.fillStyle=player.hair;ctx.fillRect(px+10,py+6,20,9);ctx.fillStyle=player.skin;ctx.fillRect(px+12,py+13,16,13);ctx.fillStyle='#60406f';ctx.fillRect(px+9,py+25,22,12);ctx.fillStyle='#d8c3e8';ctx.fillRect(px+15,py+17,3,3);ctx.fillRect(px+23,py+17,3,3);ctx.fillStyle='#b6a2c9';ctx.fillRect(px+5,py+27,5,12);ctx.fillRect(px+30,py+27,5,12);if(attackFlash>0){ctx.strokeStyle='#f5d58a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(px+20,py+20,32,-.8,.9);ctx.stroke();attackFlash--}
-$('hpBar').style.width=(player.hp/player.max*100)+'%';$('hpText').textContent=player.hp+' / '+player.max;$('xpBar').style.width=(player.xp/100*100)+'%';$('gold').textContent=player.gold;$('level').textContent=player.level;$('killCount').textContent=player.kills+' / 5 defeated';$('enemyCount').textContent=enemies.length;$('sideFloor').textContent=String(floor).padStart(2,'0');$('floorTag').textContent='FLOOR '+String(floor).padStart(2,'0');$('roomLabel').textContent='CHAMBER '+String(room).padStart(2,'0')}
+function draw(){
+const boss=enemies.find(e=>e.kind==='boss');$('bossStatus').textContent=boss?boss.name+' · '+Math.ceil(boss.hp/boss.max*100)+'%':'None';$('bossHud').style.display=boss?'block':'none';if(boss){$('bossName').textContent=boss.name+(boss.phase===2?' · ENRAGED':'');$('bossBar').style.width=(boss.hp/boss.max*100)+'%'}
+const tile=(x,y,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,1,1)};ctx.fillStyle='#182c31';ctx.fillRect(0,0,960,600);
+for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const px=x*T,py=y*T,wall=map[y][x]===1;if(!wall){ctx.fillStyle=((x+y)&1)?'#526b5a':'#5a735f';ctx.fillRect(px,py,T,T);ctx.fillStyle='#617b64';ctx.fillRect(px+2,py+2,36,34);ctx.fillStyle='#4b6555';ctx.fillRect(px+4,py+34,32,3);const seed=(x*17+y*31)%11;if(seed===0){tile(px+9,py+13,'#789078');tile(px+10,py+13,'#789078');tile(px+27,py+28,'#405b4c')}if(seed===3){ctx.fillStyle='#405a4b';ctx.fillRect(px+7,py+8,3,2);ctx.fillRect(px+28,py+25,4,2)}if(seed===5){ctx.fillStyle='#8a8867';ctx.fillRect(px+18,py+17,4,2);ctx.fillRect(px+20,py+19,2,4)}}else{ctx.fillStyle='#263b40';ctx.fillRect(px,py,T,T);ctx.fillStyle='#405b5c';ctx.fillRect(px+1,py+2,38,8);ctx.fillStyle='#344d50';ctx.fillRect(px+3,py+11,34,25);ctx.fillStyle='#1b2c32';ctx.fillRect(px+5,py+15,30,21);ctx.fillStyle='#718078';ctx.fillRect(px+2,py+2,35,2);ctx.fillStyle='#17262b';ctx.fillRect(px+1,py+37,38,3);ctx.fillStyle='#4c6260';ctx.fillRect(px+7,py+11,2,6);ctx.fillRect(px+29,py+26,3,5)}}
+ctx.fillStyle='#263b3e';ctx.fillRect(0,0,960,5);ctx.fillRect(0,595,960,5);ctx.fillStyle='#b39a61';ctx.fillRect(11*T+12,7*T+12,16,16);ctx.fillStyle='#e1cb8c';ctx.fillRect(11*T+18,7*T+18,4,4);
+for(const tx of [2,21]){const x=tx*T+20,y=2*T+15;ctx.fillStyle='#3a4540';ctx.fillRect(x-5,y+3,10,19);ctx.fillStyle='#9d774a';ctx.fillRect(x-3,y-4,6,18);ctx.fillStyle='#e58e4f';ctx.fillRect(x-4,y-12,8,9);ctx.fillStyle='#ffe0a0';ctx.fillRect(x-2,y-10,4,5);ctx.fillStyle='rgba(238,159,83,.12)';ctx.beginPath();ctx.arc(x,y-5,48,0,Math.PI*2);ctx.fill()}
+for(const l of loot){const x=l.x*T,y=l.y*T,c=l.item?({Common:'#d3d0d5',Uncommon:'#8ed49a',Rare:'#78b9eb',Epic:'#c49aef',Legendary:'#f0c76b'}[l.item.rarity]||'#e4bd72'):'#e4bd72';ctx.fillStyle='#26353a';ctx.fillRect(x+10,y+13,21,18);ctx.fillStyle=c;ctx.fillRect(x+12,y+9,17,17);ctx.fillStyle='#fff0c0';ctx.fillRect(x+17,y+13,7,8);ctx.fillStyle='#8d714e';ctx.fillRect(x+17,y+25,8,3)}
+for(const e of enemies){const x=e.x*T,y=e.y*T;if(e.kind==='boss'){ctx.fillStyle='#25333a';ctx.fillRect(x+4,y+7,32,29);ctx.fillStyle=e.phase===2?'#a34f65':'#64517e';ctx.fillRect(x+5,y+4,30,30);ctx.fillStyle='#342b42';ctx.fillRect(x+9,y+1,22,10);ctx.fillStyle='#d6c7a1';ctx.fillRect(x+7,y+2,5,8);ctx.fillRect(x+28,y+2,5,8);ctx.fillStyle='#f3d38c';ctx.fillRect(x+10,y+14,6,5);ctx.fillRect(x+24,y+14,6,5);ctx.fillStyle='#34263a';ctx.fillRect(x+15,y+24,10,4);ctx.fillStyle='#c5b37a';ctx.fillRect(x+3,y-5,34,4);ctx.fillStyle='#b44d60';ctx.fillRect(x+4,y-4,32*(e.hp/e.max),2);ctx.fillStyle='#5d4b6d';ctx.fillRect(x+1,y+15,6,18);ctx.fillRect(x+33,y+15,6,18)}else{const w=e.kind==='wraith';ctx.fillStyle='#33424a';ctx.fillRect(x+9,y+28,22,8);ctx.fillStyle=w?'#a49bc5':'#9c655d';ctx.fillRect(x+9,y+10,22,22);ctx.fillStyle=w?'#d0c9e8':'#c48b6a';ctx.fillRect(x+12,y+7,16,16);ctx.fillStyle=w?'#6f7191':'#694b45';ctx.fillRect(x+10,y+4,20,7);ctx.fillStyle='#f5e4b0';ctx.fillRect(x+13,y+15,4,4);ctx.fillRect(x+23,y+15,4,4);ctx.fillStyle='#26363b';ctx.fillRect(x+16,y+24,8,3);ctx.fillStyle='#344c46';ctx.fillRect(x+7,y+29,7,8);ctx.fillRect(x+26,y+29,7,8);ctx.fillStyle='#b95759';ctx.fillRect(x+9,y+2,22*(e.hp/e.max),3)}}
+const px=player.x*T,py=player.y*T;ctx.fillStyle='#34433d';ctx.fillRect(px+8,py+34,24,4);ctx.fillStyle='#443b36';ctx.fillRect(px+11,py+29,7,9);ctx.fillRect(px+23,py+29,7,9);ctx.fillStyle='#536d72';ctx.fillRect(px+8,py+22,24,12);ctx.fillStyle='#6c8580';ctx.fillRect(px+12,py+24,16,8);ctx.fillStyle='#c7b16f';ctx.fillRect(px+18,py+23,4,10);ctx.fillStyle=player.skin;ctx.fillRect(px+12,py+10,16,15);ctx.fillRect(px+14,py+7,12,4);ctx.fillStyle=player.hair;ctx.fillRect(px+10,py+5,20,8);ctx.fillRect(px+10,py+9,4,9);ctx.fillRect(px+26,py+9,4,6);ctx.fillStyle='#f1e7c9';ctx.fillRect(px+14,py+16,3,3);ctx.fillRect(px+23,py+16,3,3);ctx.fillStyle='#3a3333';ctx.fillRect(px+17,py+21,7,2);ctx.fillStyle='#d7d2b2';ctx.fillRect(px+30,py+23,4,13);ctx.fillStyle='#8b8c7a';ctx.fillRect(px+31,py+20,3,5);
+if(attackFlash>0){ctx.strokeStyle='#f7e2a0';ctx.lineWidth=4;ctx.beginPath();ctx.arc(px+20,py+20,31,-.8,.9);ctx.stroke();attackFlash--}
+$('hpBar').style.width=(player.hp/player.max*100)+'%';$('hpText').textContent=player.hp+' / '+player.max;$('xpBar').style.width=(player.xp/100*100)+'%';$('gold').textContent=player.gold;$('level').textContent=player.level;$('killCount').textContent=player.kills+' / 5 defeated';$('enemyCount').textContent=enemies.length;$('sideFloor').textContent=String(floor).padStart(2,'0');$('floorTag').textContent='FLOOR '+String(floor).padStart(2,'0');$('roomLabel').textContent='CHAMBER '+String(room).padStart(2,'0')
+}
 function blocked(x,y){return x<1||y<1||x>=COLS-1||y>=ROWS-1||map[y][x]===1}
 function move(dx,dy){let x=player.x+dx,y=player.y+dy;if(blocked(x,y))return;let e=enemies.find(e=>e.x===x&&e.y===y);if(e){attack(e);return}player.x=x;player.y=y;let l=loot.findIndex(l=>l.x===x&&l.y===y);if(l>=0){player.gold+=loot[l].gold;if(loot[l].item&&window.AbyssGear)window.AbyssGear.collectDrop(loot[l].item);log('Collected '+loot[l].gold+' shards.'+(loot[l].item?' Gear recovered!':''));loot.splice(l,1)}draw()}
 function attack(e){let dmg=12+player.level*3+(window.AbyssGear?window.AbyssGear.attackBonus():0);e.hp-=dmg;attackFlash=5;log('You strike '+(e.kind==='boss'?e.name:'a '+e.kind)+' for '+dmg+' damage.');if(e.kind==='boss'&&e.hp<=e.max/2&&e.phase===1){e.phase=2;log(e.name+' enters its enraged phase!');};if(e.hp<=0){enemies=enemies.filter(v=>v!==e);if(e.kind==='boss'){player.kills+=5;player.xp+=180;let shards=100+floor*8;player.gold+=shards;log(e.name+' has fallen! You earn '+shards+' shards and 180 XP.');if(window.AbyssGear&&window.AbyssGear.grantBossDrop)window.AbyssGear.grantBossDrop(floor);if(window.AbyssCosmetics&&window.AbyssCosmetics.unlockBossReward)window.AbyssCosmetics.unlockBossReward(floor);}else{player.kills++;player.xp+=20;let g=5+Math.floor(Math.random()*9);const item=window.AbyssGear?window.AbyssGear.rollDrop(floor,false):null;loot.push({x:e.x,y:e.y,gold:g,item});log('Creature defeated. '+g+' shards dropped.'+(item?' A '+item.rarity+' item is waiting!':''))}if(player.kills>0&&player.kills%5===0){player.xp+=40;player.gold+=15;log('BOUNTY COMPLETE: +40 XP and +15 shards!')}while(player.xp>=100){player.xp-=100;player.level++;player.max+=10;player.hp=player.max;log('LEVEL UP! You reached level '+player.level+'.')}}else if(e.kind==='boss'){e.hits++;let dmgTaken=(e.phase===2?15:10)-(window.AbyssGear?window.AbyssGear.defenseBonus():0);if(e.hits%3===0){dmgTaken+=8;log(e.name+' unleashes a crushing abyss wave!')}player.hp=Math.max(1,player.hp-Math.max(2,dmgTaken));log('The boss strikes back for '+Math.max(2,dmgTaken)+' damage.');}else{player.hp=Math.max(1,player.hp-Math.max(1,4-(window.AbyssGear?window.AbyssGear.defenseBonus():0)));}draw()}
@@ -99,7 +134,121 @@ function load(){try{let s=JSON.parse(localStorage.getItem('abyssbound-save'));if
 load();generate();setInterval(save,10000);window.addEventListener('beforeunload',save);
 })();
 </script>
-<script src="character-creator.js"></script>
-<script src="equipment.js"></script>
+<script>
+(()=> {
+'use strict';
+const KEY='abyssbound-cosmetics-v1';
+const defaults={hairStyle:'Long',hair:'#9c73c7',skin:'#d49b76',eyes:'#d9e9ff',outfit:'Abyss Tunic',outfitColor:'#60406f',accessory:'None',title:'The Hollowbound'};
+let state={...defaults};
+try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const styles=['Short','Long','Spiked','Hooded'];
+const outfits=['Abyss Tunic','Rogue Leather','Royal Guard','Wanderer'];
+const accessories=['None','Moon Pendant','Crown','Horns','Halo'];
+const titleRewards=['The Gravebreaker','Wraithbane','Abyss Conqueror'];\nconst unlockedTitles=()=>{try{return JSON.parse(localStorage.getItem('abyssbound-titles-v1')||'[]')}catch{return []}};\nconst titles=['The Hollowbound','Dungeoneer','Wraith Hunter','Abyss Walker',...unlockedTitles()];\nwindow.AbyssCosmetics={unlockBossReward:(floor)=>{const title=floor>=10?'Abyss Conqueror':floor>=5?'The Gravebreaker':null;if(!title)return;const unlocked=unlockedTitles();if(!unlocked.includes(title)){unlocked.push(title);localStorage.setItem('abyssbound-titles-v1',JSON.stringify(unlocked));setTimeout(()=>alert('TITLE UNLOCKED: '+title+' — equip it in Character Forge!'),80)}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(state));const old=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');if(old.player){old.player.hair=state.hair;old.player.skin=state.skin;localStorage.setItem('abyssbound-save',JSON.stringify(old))}}
+function select(label,id,values,value){return '<label style="display:block;color:#b9a9c7;margin:8px 0">'+label+'<select id="'+id+'" style="display:block;width:100%;margin-top:4px;padding:8px;background:#100d18;color:#eee;border:1px solid #49365d">'+values.map(v=>'<option '+(v===value?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'}
+function preview(){
+const c=$('heroPreview');if(!c)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);
+x.fillStyle='#100d18';x.fillRect(0,0,c.width,c.height);
+for(let i=0;i<7;i++){x.fillStyle='#21172c';x.fillRect(15+i*28,20,2,150)}
+x.fillStyle='#39264b';x.fillRect(65,145,110,12);
+x.fillStyle=state.outfitColor;x.fillRect(83,83,74,72);x.fillRect(70,92,20,56);x.fillRect(150,92,20,56);
+x.fillStyle='#282033';x.fillRect(90,150,24,35);x.fillRect(128,150,24,35);
+x.fillStyle=state.skin;x.fillRect(92,37,56,51);x.fillRect(103,77,34,13);
+x.fillStyle=state.hair;
+if(state.hairStyle==='Hooded'){x.fillRect(84,27,72,56);x.fillRect(91,25,58,18)}
+else if(state.hairStyle==='Spiked'){x.fillRect(91,18,12,22);x.fillRect(107,10,12,30);x.fillRect(123,16,12,24);x.fillRect(139,23,12,18)}
+else if(state.hairStyle==='Short'){x.fillRect(89,25,62,18);x.fillRect(89,34,10,20)}
+else{x.fillRect(88,23,64,28);x.fillRect(85,40,13,62);x.fillRect(143,40,13,62)}
+x.fillStyle=state.eyes;x.fillRect(103,56,9,5);x.fillRect(130,56,9,5);
+x.fillStyle='#30243d';x.fillRect(114,72,12,3);
+if(state.accessory==='Moon Pendant'){x.fillStyle='#e4bd72';x.fillRect(115,104,10,15);x.fillRect(119,100,3,4)}
+if(state.accessory==='Crown'){x.fillStyle='#e4bd72';x.fillRect(95,16,50,8);x.fillRect(98,7,8,12);x.fillRect(115,3,8,16);x.fillRect(133,7,8,12)}
+if(state.accessory==='Horns'){x.fillStyle='#d8c3e8';x.fillRect(83,12,8,24);x.fillRect(151,12,8,24)}
+if(state.accessory==='Halo'){x.strokeStyle='#e4bd72';x.lineWidth=4;x.beginPath();x.ellipse(120,18,38,9,0,0,Math.PI*2);x.stroke()}
+x.fillStyle='#e4bd72';x.font='13px monospace';x.textAlign='center';x.fillText(state.title,120,207);
+}
+function render(){
+const p=$('contentPage');if(!p||!p.querySelector('#saveChar'))return;
+p.innerHTML='<h2>CHARACTER FORGE</h2><p class="notice">Build your wanderer. Changes are saved in this browser on this computer.</p><div style="display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start"><div class="item" style="text-align:center"><canvas id="heroPreview" width="240" height="220" style="width:100%;image-rendering:pixelated;border:1px solid #49365d"></canvas><strong id="previewName">'+esc((JSON.parse(localStorage.getItem('abyssbound-save')||'{}').player||{}).name||'Nameless')+'</strong><div class="tiny">CHARACTER PREVIEW</div></div><div class="gridcards" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="item"><strong>HAIR STYLE</strong>'+select('Style','hairStyle',styles,state.hairStyle)+'</div><div class="item"><strong>HAIR COLOR</strong><input id="hair" type="color" value="'+state.hair+'" style="width:100%;height:42px"></div><div class="item"><strong>SKIN TONE</strong><input id="skin" type="color" value="'+state.skin+'" style="width:100%;height:42px"></div><div class="item"><strong>EYE COLOR</strong><input id="eyes" type="color" value="'+state.eyes+'" style="width:100%;height:42px"></div><div class="item"><strong>OUTFIT</strong>'+select('Armor / clothing','outfit',outfits,state.outfit)+'</div><div class="item"><strong>OUTFIT COLOR</strong><input id="outfitColor" type="color" value="'+state.outfitColor+'" style="width:100%;height:42px"></div><div class="item"><strong>ACCESSORY</strong>'+select('Accessory','accessory',accessories,state.accessory)+'</div><div class="item"><strong>TITLE</strong>'+select('Display title','title',titles,state.title)+'</div></div></div><p style="margin-top:18px"><button id="saveForge">SAVE CHARACTER</button> <button id="resetForge">RESET LOOK</button></p><p class="notice">Your chosen look is saved locally. This is a visual customization layer; armor stats, unlock drops, and syncing the look to other players will be added with equipment and online services.</p>';
+['hairStyle','outfit','accessory','title'].forEach(id=>$(id).addEventListener('change',e=>{state[id]=e.target.value;if(id==='outfit'){const palettes={'Abyss Tunic':'#60406f','Rogue Leather':'#76503d','Royal Guard':'#a18b45','Wanderer':'#536b65'};state.outfitColor=palettes[state.outfit];$('outfitColor').value=state.outfitColor}preview()}));
+['hair','skin','eyes','outfitColor'].forEach(id=>$(id).addEventListener('input',e=>{state[id]=e.target.value;preview()}));
+$('saveForge').onclick=()=>{save();const old=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');if(old.player){old.player.hair=state.hair;old.player.skin=state.skin;localStorage.setItem('abyssbound-save',JSON.stringify(old))}preview();alert('Character appearance saved on this computer.')};
+$('resetForge').onclick=()=>{state={...defaults};render()};
+preview();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.nav[data-page="character"]');if(b)setTimeout(render,0)});
+})();
+</script>
+<script>
+(()=> {
+'use strict';
+const KEY='abyssbound-gear-v2';
+const catalog=[
+{id:'rustblade',name:'Rusted Blade',slot:'Weapon',attack:0,defense:0,cost:0,rarity:'Common',desc:'The dependable weapon every wanderer begins with.'},
+{id:'gravefang',name:'Gravefang',slot:'Weapon',attack:4,defense:0,cost:35,rarity:'Uncommon',desc:'A chipped blade that bites into the dark.'},
+{id:'moonsteel',name:'Moonsteel Edge',slot:'Weapon',attack:7,defense:0,cost:90,rarity:'Rare',desc:'A rare blade with a pale, cold shimmer.'},
+{id:'traveler',name:'Traveler Coat',slot:'Armor',attack:0,defense:0,cost:0,rarity:'Common',desc:'Light clothing. No damage reduction.'},
+{id:'cryptguard',name:'Cryptguard Mail',slot:'Armor',attack:0,defense:2,cost:55,rarity:'Uncommon',desc:'Old grave-iron plates blunt incoming blows.'},
+{id:'wraithweave',name:'Wraithweave',slot:'Armor',attack:0,defense:3,cost:100,rarity:'Rare',desc:'A spectral mantle that turns aside harm.'},
+{id:'gravekeeper',name:'Gravekeeper Cleaver',slot:'Weapon',attack:11,defense:0,cost:0,rarity:'Epic',desc:'A boss-forged blade, awarded for defeating the Gravekeeper.'},
+{id:'abyssplate',name:'Abyssal Plate',slot:'Armor',attack:0,defense:5,cost:0,rarity:'Epic',desc:'Armor tempered in the heart of the abyss.'}
+];
+const pools=[
+{name:'Cryptbite',slot:'Weapon',rarity:'Common',min:1,max:3},
+{name:'Gravefang',slot:'Weapon',rarity:'Uncommon',min:3,max:5},
+{name:'Moonshard',slot:'Weapon',rarity:'Rare',min:6,max:8},
+{name:'Dreadcleaver',slot:'Weapon',rarity:'Epic',min:9,max:12},
+{name:'Boneweave',slot:'Armor',rarity:'Common',min:1,max:1},
+{name:'Cryptguard',slot:'Armor',rarity:'Uncommon',min:2,max:3},
+{name:'Wraithweave',slot:'Armor',rarity:'Rare',min:3,max:4},
+{name:'Abyssplate',slot:'Armor',rarity:'Epic',min:4,max:6}
+];
+let state={owned:['rustblade','traveler'],equipped:{Weapon:'rustblade',Armor:'traveler'},drops:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');state={...state,...s};state.owned=Array.isArray(state.owned)?state.owned:['rustblade','traveler'];state.drops=Array.isArray(state.drops)?state.drops:[];state.equipped={Weapon:'rustblade',Armor:'traveler',...(state.equipped||{})}}catch{}
+const $=id=>document.getElementById(id), rarityColor={Common:'#b9b2c4',Uncommon:'#79c99a',Rare:'#72a9ed',Epic:'#c58aff',Legendary:'#f0bd65'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function find(id){return state.drops.find(x=>x.uid===id)||catalog.find(x=>x.id===id)}
+function equipped(slot){return find(state.equipped[slot])||catalog[slot==='Weapon'?0:3]}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');if(raw.player){raw.player.weapon=equipped('Weapon').name;localStorage.setItem('abyssbound-save',JSON.stringify(raw))}}
+function rollDrop(floor,boss=false){
+ let chance=Math.random();if(!boss&&chance>(floor>=8?.30:.20))return null;
+ let rarityRoll=Math.random(),rarity= boss?'Epic':rarityRoll<.58?'Common':rarityRoll<.86?'Uncommon':rarityRoll<.97?'Rare':'Epic';
+ if(floor>=5&&Math.random()<Math.min(.28,floor*.012))rarity='Rare';
+ if(floor>=10&&Math.random()<.10)rarity='Epic';
+ const candidates=pools.filter(p=>p.rarity===rarity),p=candidates[Math.floor(Math.random()*candidates.length)];
+ const stat=p.min+Math.floor(Math.random()*(p.max-p.min+1))+Math.floor(Math.max(0,floor-1)/5);
+ const suffix=['of the Hollow','of Nightfall','of the Deep','of Ash'][Math.floor(Math.random()*4)];
+ const item={uid:'drop-'+Date.now()+'-'+Math.floor(Math.random()*1e6),name:p.name+' '+suffix,slot:p.slot,attack:p.slot==='Weapon'?stat:0,defense:p.slot==='Armor'?stat:0,rarity,desc:'A '+rarity.toLowerCase()+' find from the catacombs. Floor-scaled stats.'};
+ return item;
+}
+function collect(item){if(!item)return;state.drops.push(item);save();setTimeout(()=>alert(' '+item.rarity.toUpperCase()+' DROP: '+item.name+'!\nOpen Inventory to equip it.'),20)}
+function owned(){return [...catalog.filter(g=>state.owned.includes(g.id)),...state.drops]}
+window.AbyssGear={
+ attackBonus:()=>equipped('Weapon').attack||0,defenseBonus:()=>equipped('Armor').defense||0,
+ rollDrop,collectDrop:collect,
+ grantBossDrop:(floor)=>{const id=floor%10===0?'abyssplate':'gravekeeper';if(!state.owned.includes(id)){state.owned.push(id);const g=catalog.find(x=>x.id===id);state.equipped[g.slot]=id;save();setTimeout(()=>alert('EPIC BOSS DROP: '+g.name+' has been equipped!'),50)}else{const bonus=25+floor*3;if(window.AbyssPlayer)window.AbyssPlayer.gold+=bonus;const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');if(raw.player){raw.player.gold=(raw.player.gold||0)+bonus;localStorage.setItem('abyssbound-save',JSON.stringify(raw))}setTimeout(()=>alert('Duplicate boss relic converted into '+bonus+' shards.'),50)}},
+};
+function wallet(){const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');return raw.player?.gold??25}
+function setWallet(value){const raw=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');raw.player=raw.player||{};raw.player.gold=value;if(window.AbyssPlayer)window.AbyssPlayer.gold=value;localStorage.setItem('abyssbound-save',JSON.stringify(raw));if($('gold'))$('gold').textContent=value}
+function render(){
+ const p=$('contentPage');if(!p||!$('gamePage')||$('gamePage').style.display!=='none')return;
+ const all=owned(),weapon=equipped('Weapon'),armor=equipped('Armor');
+ p.innerHTML='<h2>ARMORY & INVENTORY</h2><p class="notice">Hunt for randomized gear, collect shards, and build a loadout. Higher floors roll stronger stats and better rarities.</p>'+
+ '<div class="gridcards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px">'+
+ ['Weapon','Armor'].map(slot=>{const g=equipped(slot);return '<div class="item"><strong>'+slot.toUpperCase()+' SLOT</strong><div style="color:'+ (rarityColor[g.rarity]||'#e7d4f8')+';font-size:24px;margin:8px 0">'+esc(g.name)+'</div><div class="gold">+'+g.attack+' ATK · +'+g.defense+' DEF</div><p>'+esc(g.desc)+'</p></div>'}).join('')+
+ '</div><div class="item" style="margin-bottom:16px"><strong>COMBAT ATTRIBUTES</strong><div class="statrow"><span>Weapon bonus</span><span class="gold">+'+weapon.attack+'</span></div><div class="statrow"><span>Armor reduction</span><span class="gold">'+armor.defense+' damage</span></div><div class="statrow"><span>Available shards</span><span class="gold">'+wallet()+'</span></div><div class="statrow"><span>Gear collected</span><span>'+all.length+'</span></div></div>'+
+ '<h2>YOUR EQUIPMENT</h2><div class="gridcards">'+all.map(g=>'<div class="item"><strong style="color:'+(rarityColor[g.rarity]||'#e4bd72')+'">'+esc(g.name)+'</strong><div class="tiny">'+g.rarity+' · '+g.slot+' · +'+g.attack+' ATK · +'+g.defense+' DEF</div><p>'+esc(g.desc)+'</p><button data-equip="'+(g.uid||g.id)+'" '+(state.equipped[g.slot]===(g.uid||g.id)?'disabled':'')+'>'+(state.equipped[g.slot]===(g.uid||g.id)?'EQUIPPED':'EQUIP')+'</button></div>').join('')+'</div>'+
+ '<h2 style="margin-top:22px">ARMORY SHOP</h2><div class="gridcards">'+catalog.filter(g=>g.cost>0&&!state.owned.includes(g.id)).map(g=>'<div class="item"><strong>'+esc(g.name)+'</strong><div class="tiny">'+g.rarity+' · '+g.slot+' · +'+g.attack+' ATK · +'+g.defense+' DEF</div><p>'+esc(g.desc)+'</p><div class="gold">'+g.cost+' SHARDS</div><button data-buy="'+g.id+'" '+(wallet()<g.cost?'disabled':'')+'>PURCHASE</button></div>').join('')+'</div>'+
+ '<p class="notice" style="margin-top:16px">Drop chance: about 1 in 5 enemies, increasing on deeper floors. Bosses guarantee an Epic relic. Duplicate boss relics become bonus shards.</p>';
+ p.querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>{const id=b.dataset.equip,g=find(id);if(!g)return;state.equipped[g.slot]=id;save();render()});
+ p.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const g=catalog.find(x=>x.id===b.dataset.buy);if(!g||state.owned.includes(g.id)||wallet()<g.cost)return;setWallet(wallet()-g.cost);state.owned.push(g.id);state.equipped[g.slot]=g.id;save();render()});
+}
+document.addEventListener('click',e=>{if(e.target.closest('.nav[data-page="inventory"]'))setTimeout(render,0)});
+window.addEventListener('abyssbound:gear-changed',()=>{if($('contentPage')?.style.display!=='none')render()});
+})();
+</script>
 </body>
 </html>
