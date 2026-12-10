@@ -106,9 +106,9 @@ begin
  select pa.* into p from public.parties pa join public.party_members pm on pm.party_id=pa.id where pm.user_id=auth.uid() limit 1;
  return p;
 end $$;
-create or replace function public.is_party_member(target_party uuid) returns boolean language sql stable security definer set search_path=public as $
+create or replace function public.is_party_member(target_party uuid) returns boolean language sql stable security definer set search_path=public as $$
  select exists(select 1 from public.party_members where party_id=target_party and user_id=auth.uid())
-$;
+$$;
 alter table public.profiles enable row level security;
 alter table public.friend_requests enable row level security;
 alter table public.friendships enable row level security;
