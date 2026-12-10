@@ -10,7 +10,7 @@ Open `index.html` in a desktop browser, or enable GitHub Pages for this reposito
 - Keyboard movement, melee combat, enemies, drops, health potions, XP, and leveling.
 - Character Forge with selectable hairstyles, colors, outfits, accessories, and titles.
 - Equipment armory with shard purchases, weapon attack bonuses, and armor damage reduction.
-- Boss encounters every five floors, with named bosses, an enraged second phase, retaliation attacks, a dedicated health bar, and rare boss gear/title rewards.\n- Randomized floor-scaled weapon and armor drops with Common, Uncommon, Rare, and Epic tiers; collect drops from the dungeon floor and equip them in Inventory. Deeper floors improve drop odds and stats.
+- Boss encounters every five floors, with named bosses, an enraged second phase, retaliation attacks, a dedicated health bar, and rare boss gear/title rewards.\n- Randomized floor-scaled weapon and armor drops with Common, Uncommon, Rare, and Epic tiers; collect drops from the dungeon floor and equip them in Inventory. Deeper floors improve drop odds and stats.\n- Repeatable bounty reward every five creature defeats: 40 XP and 15 shards.
 - Inventory, mission, friends, party-chat, and settings screens.
 - Local browser autosave using `localStorage`.
 
