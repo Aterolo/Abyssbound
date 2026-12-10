@@ -144,7 +144,10 @@ try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const styles=['Short','Long','Spiked','Hooded'];
 const outfits=['Abyss Tunic','Rogue Leather','Royal Guard','Wanderer'];
 const accessories=['None','Moon Pendant','Crown','Horns','Halo'];
-const titleRewards=['The Gravebreaker','Wraithbane','Abyss Conqueror'];\nconst unlockedTitles=()=>{try{return JSON.parse(localStorage.getItem('abyssbound-titles-v1')||'[]')}catch{return []}};\nconst titles=['The Hollowbound','Dungeoneer','Wraith Hunter','Abyss Walker',...unlockedTitles()];\nwindow.AbyssCosmetics={unlockBossReward:(floor)=>{const title=floor>=10?'Abyss Conqueror':floor>=5?'The Gravebreaker':null;if(!title)return;const unlocked=unlockedTitles();if(!unlocked.includes(title)){unlocked.push(title);localStorage.setItem('abyssbound-titles-v1',JSON.stringify(unlocked));setTimeout(()=>alert('TITLE UNLOCKED: '+title+' — equip it in Character Forge!'),80)}}};
+const titleRewards=['The Gravebreaker','Wraithbane','Abyss Conqueror'];
+const unlockedTitles=()=>{try{return JSON.parse(localStorage.getItem('abyssbound-titles-v1')||'[]')}catch{return []}};
+const titles=['The Hollowbound','Dungeoneer','Wraith Hunter','Abyss Walker',...unlockedTitles()];
+window.AbyssCosmetics={unlockBossReward:(floor)=>{const title=floor>=10?'Abyss Conqueror':floor>=5?'The Gravebreaker':null;if(!title)return;const unlocked=unlockedTitles();if(!unlocked.includes(title)){unlocked.push(title);localStorage.setItem('abyssbound-titles-v1',JSON.stringify(unlocked));setTimeout(()=>alert('TITLE UNLOCKED: '+title+' — equip it in Character Forge!'),80)}}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){localStorage.setItem(KEY,JSON.stringify(state));const old=JSON.parse(localStorage.getItem('abyssbound-save')||'{}');if(old.player){old.player.hair=state.hair;old.player.skin=state.skin;localStorage.setItem('abyssbound-save',JSON.stringify(old))}}
