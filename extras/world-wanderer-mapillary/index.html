@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Wanderer — Mapillary Edition</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.css">
+</head>
+<body>
+<header><a class="brand" href="./">WORLD <span>WANDERER</span></a><span class="tag">STREET-LEVEL GEOGRAPHY</span></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><span class="eyebrow">REAL PLACES. YOUR BEST GUESS.</span><h1>How well do you<br>know the world?</h1><p>Explore real street-level photos from Mapillary, then drop a pin where you think the camera was.</p></div>
+ <div class="token-panel"><div><b>Mapillary access token</b><p id="tokenStatus">Connect a free developer token to load street imagery.</p></div><button id="tokenButton">SET UP TOKEN</button></div>
+ <h2>Choose your map</h2><div class="modes">
+ <button class="mode" data-mode="Global"><span>🌍</span><b>Global</b><small>Supported locations worldwide</small></button>
+ <button class="mode" data-mode="United States"><span>🇺🇸</span><b>United States</b><small>Explore the US</small></button>
+ <button class="mode" data-mode="Canada"><span>🇨🇦</span><b>Canada</b><small>From coast to coast</small></button>
+ <button class="mode" data-mode="Popular Countries"><span>⭐</span><b>Popular countries</b><small>A mix of destinations</small></button></div>
+ <h2>Or choose a country</h2><div id="countryButtons" class="countries"></div>
+ <p class="fineprint">Five rounds · 25,000 points maximum · Best score saved on this device. Imagery coverage varies by area and is supplied by Mapillary contributors.</p>
+</section>
+<section id="play" class="screen">
+ <div class="topline"><div><span class="eyebrow" id="modeLabel">GLOBAL</span><h2 id="roundLabel">Round 1 of 5</h2></div><div class="stats"><span id="scoreLabel" class="pill">Score: 0</span><span id="bestLabel" class="pill">Best: 0</span><button id="exitButton">Exit</button></div></div>
+ <div class="gamegrid"><div class="scene"><div id="mly"></div><div class="scenehint">Drag to look around. Imagery controls may vary by photo.</div></div>
+ <aside class="side"><b>Where do you think you are?</b><p class="mapnote">Tap or click the map to place your guess.</p><div id="map"></div><p class="mapnote">Your pin: <span id="pinText">Not placed</span></p><div id="status">Loading imagery…</div><button id="guessBtn" disabled>MAKE GUESS</button></aside></div>
+ <div id="result" class="result" hidden></div>
+</section>
+<section id="finish" class="screen"><div class="hero"><span class="eyebrow">TRIP COMPLETE</span><h1>Nice exploring.</h1><div id="finalScore" class="scorebig">0 points</div><p id="finishText"></p><span id="bestFinish" class="pill"></span><p><button id="againButton">PLAY AGAIN</button></p></div></section>
+</main>
+<footer>Street-level imagery © Mapillary contributors. Map data © OpenStreetMap contributors. World Wanderer is an independent game.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.js"></script>
+<script src="js/game.js"></script>
+</body></html>
