@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Wanderer — Offline Geography Game</title>
+<style>
+:root{--bg:#0b1118;--panel:#131d28;--panel2:#1a2734;--line:#2b3b4b;--text:#edf4fa;--muted:#9aabba;--accent:#62d6a5;--gold:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:#223344;color:var(--text);padding:10px 14px}
+button:hover{border-color:var(--accent);filter:brightness(1.1)}button:disabled{opacity:.45;cursor:not-allowed}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#0e1721}
+.brand{font-weight:850;letter-spacing:.4px;font-size:19px}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:12px}
+main{max-width:1250px;margin:auto;padding:22px}.screen{display:none}.screen.active{display:block}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:10px 0}h2{margin:0 0 8px}.muted{color:var(--muted)}
+.hero{padding:34px 0 20px}.hero p{max-width:680px;color:var(--muted);font-size:16px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:24px 0}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;text-align:left;min-height:135px}
+.mode .emoji{font-size:27px}.mode strong{display:block;font-size:17px;margin:8px 0 3px}.mode small{color:var(--muted)}
+.countries{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.country{padding:8px 12px;border-radius:30px;background:var(--panel);font-size:13px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pill{background:var(--panel2);border:1px solid var(--line);padding:7px 11px;border-radius:30px;font-size:13px}
+.gamegrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:15px}
+.scene{height:min(57vh,520px);min-height:320px;border-radius:15px;overflow:hidden;position:relative;background:#9bc2d2;border:1px solid var(--line);touch-action:pan-y}
+#panorama{width:100%;height:100%;display:block;cursor:grab}#panorama:active{cursor:grabbing}
+.scenehint{position:absolute;left:12px;bottom:12px;background:#101923c9;padding:8px 11px;border-radius:9px;font-size:12px;color:#fff}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;display:flex;flex-direction:column;gap:10px}
+#map{width:100%;height:auto;aspect-ratio:1.35;background:#dce8e7;border-radius:10px;display:block;cursor:crosshair;touch-action:manipulation}
+.mapnote{font-size:12px;color:var(--muted)}.guessrow{display:flex;gap:8px}.guessrow button{flex:1;background:var(--accent);color:#062217;border:0;font-weight:800}
+#status{min-height:20px;color:var(--gold);font-size:13px}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;margin-top:16px}
+.scorebig{font-size:36px;color:var(--accent);font-weight:850}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+footer{padding:28px 22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:800px){main{padding:14px}.gamegrid{grid-template-columns:1fr}.scene{height:43vh;min-height:260px}.side{order:2}header{padding:0 14px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🌐 WORLD <span>WANDERER</span></div><div class="tag">OFFLINE EDITION · No account · No internet required</div></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero"><div class="pill">YOUR WORLD. YOUR GUESS.</div><h1>How well do you know<br>the world?</h1><p>Explore a location, study the scenery, then drop a pin where you think you are. Pick a country or go worldwide. Every included location works offline.</p></div>
+ <h2>Choose your map</h2>
+ <div class="modes">
+  <button class="mode" onclick="startGame('Global')"><span class="emoji">🌍</span><strong>Global</strong><small>Locations from around the world</small></button>
+  <button class="mode" onclick="startGame('United States')"><span class="emoji">🇺🇸</span><strong>United States</strong><small>Guess anywhere across the US</small></button>
+  <button class="mode" onclick="startGame('Canada')"><span class="emoji">🇨🇦</span><strong>Canada</strong><small>From coast to coast</small></button>
+  <button class="mode" onclick="startGame('Popular Countries')"><span class="emoji">⭐</span><strong>Popular countries</strong><small>Mix of the most-played destinations</small></button>
+ </div>
+ <h2>Or choose a country</h2><div class="countries" id="countryButtons"></div>
+ <div class="pill">5 rounds · Up to 25,000 points · Best score saved on this device</div>
+</section>
+<section id="play" class="screen">
+ <div class="topline"><div><div class="pill" id="modeLabel">GLOBAL</div><h2 id="roundLabel">Round 1 of 5</h2></div><div class="stats"><span class="pill" id="scoreLabel">Score: 0</span><span class="pill" id="bestLabel">Best: 0</span></div><button onclick="goHome()">Exit game</button></div>
+ <div class="gamegrid">
+  <div class="scene"><canvas id="panorama" width="1400" height="650"></canvas><div class="scenehint">Drag left or right to look around · scenery is locally generated</div></div>
+  <aside class="side"><div><strong>Where do you think you are?</strong><div class="mapnote">Tap or click the map to place your guess.</div></div>
+   <canvas id="map" width="700" height="510"></canvas>
+   <div class="mapnote">Your pin: <span id="pinText">Not placed</span></div><div id="status">Choose a spot on the map to make your guess.</div>
+   <div class="guessrow"><button id="guessBtn" disabled onclick="submitGuess()">MAKE GUESS</button></div>
+  </aside>
+ </div>
+ <div id="result" class="result" style="display:none"></div>
+</section>
+<section id="finish" class="screen"><div class="hero"><div class="pill">TRIP COMPLETE</div><h1>Nice exploring.</h1><div class="scorebig" id="finalScore">0 points</div><p id="finishText" class="muted"></p><div class="stats"><span class="pill" id="bestFinish"></span><span class="pill">5 rounds completed</span></div><button onclick="goHome()">PLAY AGAIN</button></div></section>
+</main>
+<footer>World Wanderer is an independent, offline geography game. It is not affiliated with GeoGuessr. This edition uses a finite collection of curated sample locations and generated scenery, not live Google Street View.</footer>
+<script>
+const locations=[
+{c:"United States",n:"Portland, Oregon",lat:45.5152,lon:-122.6784,t:"temperate",s:"City blocks, evergreen trees and a cool coastal climate."},
+{c:"United States",n:"Moab, Utah",lat:38.5733,lon:-109.5498,t:"desert",s:"Red rock country and dry high-desert terrain."},
+{c:"United States",n:"Savannah, Georgia",lat:32.0809,lon:-81.0912,t:"southern",s:"Warm southern streets and leafy live oaks."},
+{c:"United States",n:"Denver, Colorado",lat:39.7392,lon:-104.9903,t:"mountain",s:"High plains with the Rocky Mountains nearby."},
+{c:"United States",n:"Bar Harbor, Maine",lat:44.3876,lon:-68.2039,t:"coast",s:"Rocky Atlantic coast and northeastern vegetation."},
+{c:"United States",n:"Santa Fe, New Mexico",lat:35.6870,lon:-105.9378,t:"desert",s:"High desert, adobe architecture and dry hills."},
+{c:"United States",n:"Chicago, Illinois",lat:41.8781,lon:-87.6298,t:"city",s:"Dense urban streets in the American Midwest."},
+{c:"Canada",n:"Banff, Alberta",lat:51.1784,lon:-115.5708,t:"mountain",s:"Alpine peaks, conifer forests and mountain air."},
+{c:"Canada",n:"Vancouver, British Columbia",lat:49.2827,lon:-123.1207,t:"temperate",s:"Pacific coast city surrounded by mountains."},
+{c:"Canada",n:"Quebec City, Quebec",lat:46.8139,lon:-71.2080,t:"city",s:"Historic streets in French-speaking eastern Canada."},
+{c:"Canada",n:"Churchill, Manitoba",lat:58.7684,lon:-94.1650,t:"north",s:"Subarctic landscape near Hudson Bay."},
+{c:"Canada",n:"Halifax, Nova Scotia",lat:44.6488,lon:-63.5752,t:"coast",s:"Atlantic harbor and maritime scenery."},
+{c:"United Kingdom",n:"Edinburgh, Scotland",lat:55.9533,lon:-3.1883,t:"city",s:"Stone architecture and green, rolling surroundings."},
+{c:"France",n:"Annecy, France",lat:45.8992,lon:6.1294,t:"mountain",s:"Alpine lake town with steep mountain backdrops."},
+{c:"Germany",n:"Munich, Germany",lat:48.1351,lon:11.5820,t:"city",s:"Central European city near the Alps."},
+{c:"Japan",n:"Kyoto, Japan",lat:35.0116,lon:135.7681,t:"japan",s:"Traditional Japanese streets and green hills."},
+{c:"Australia",n:"Melbourne, Australia",lat:-37.8136,lon:144.9631,t:"city",s:"Southern Australian city with broad streets."},
+{c:"Brazil",n:"Rio de Janeiro, Brazil",lat:-22.9068,lon:-43.1729,t:"tropical",s:"Tropical coast, steep green hills and dense city."},
+{c:"Italy",n:"Florence, Italy",lat:43.7696,lon:11.2558,t:"city",s:"Historic Italian city and Tuscan landscape."},
+{c:"Spain",n:"Seville, Spain",lat:37.3891,lon:-5.9845,t:"med",s:"Sunny southern European streets and dry vegetation."},
+{c:"Norway",n:"Bergen, Norway",lat:60.3913,lon:5.3221,t:"coast",s:"Cool maritime climate, hills and fjord country."},
+{c:"South Africa",n:"Cape Town, South Africa",lat:-33.9249,lon:18.4241,t:"coast",s:"Coastal city beneath dramatic mountain scenery."},
+{c:"Mexico",n:"Oaxaca, Mexico",lat:17.0732,lon:-96.7266,t:"tropical",s:"Warm highland city with colorful architecture."},
+{c:"New Zealand",n:"Queenstown, New Zealand",lat:-45.0312,lon:168.6626,t:"mountain",s:"Lake and dramatic Southern Alps scenery."}
+];
+const popular=["United Kingdom","France","Germany","Japan","Australia","Brazil","Italy","Spain","Norway","South Africa","Mexico","New Zealand"];
+let mode="Global",round=0,total=0,chosen=[],pin=null,actual=null,rounds=[],dragX=0,offset=0,locked=false;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function goHome(){show('home')}
+function buildCountries(){const names=[...new Set(locations.map(x=>x.c))].filter(x=>popular.includes(x));$('countryButtons').innerHTML=names.map(n=>`<button class="country" onclick="startGame('${n.replaceAll("'","\\'")}')">${flag(n)} ${n}</button>`).join('')}
+function flag(n){return ({'United Kingdom':'🇬🇧','France':'🇫🇷','Germany':'🇩🇪','Japan':'🇯🇵','Australia':'🇦🇺','Brazil':'🇧🇷','Italy':'🇮🇹','Spain':'🇪🇸','Norway':'🇳🇴','South Africa':'🇿🇦','Mexico':'🇲🇽','New Zealand':'🇳🇿'})[n]||'🌐'}
+function startGame(m){mode=m;let pool=locations.filter(x=>m==='Global'||m==='Popular Countries'?(m==='Global'||popular.includes(x.c)):x.c===m);chosen=[...pool].sort(()=>Math.random()-.5).slice(0,5);while(chosen.length<5)chosen.push(pool[Math.floor(Math.random()*pool.length)]);round=0;total=0;rounds=[];show('play');nextRound()}
+function nextRound(){if(round>=5){finish();return}actual=chosen[round];pin=null;locked=false;offset=0;$('result').style.display='none';$('modeLabel').textContent=mode.toUpperCase();$('roundLabel').textContent=`Round ${round+1} of 5`;$('scoreLabel').textContent=`Score: ${total.toLocaleString()}`;$('bestLabel').textContent=`Best: ${best()}`;$('pinText').textContent='Not placed';$('status').textContent='Choose a spot on the map to make your guess.';$('guessBtn').disabled=true;drawScene();drawMap()}
+function best(){return Number(localStorage.getItem('wwbest')||0)}
+function drawScene(){let c=$('panorama'),ctx=c.getContext('2d'),w=c.width,h=c.height;let type=actual.t;let sky=ctx.createLinearGradient(0,0,0,h*.72);let palettes={desert:['#75b6d1','#f0bd77'],mountain:['#76b7d0','#d5e3db'],coast:['#79b9d2','#e4d4a8'],north:['#8eb5c5','#c9d2c6'],tropical:['#75c3d0','#a9c77c'],japan:['#8bb9cf','#c3c9a0'],med:['#7abbd8','#e3c28d'],southern:['#83bed0','#a8c58b'],temperate:['#82b8cc','#a4c5a2'],city:['#88bfd5','#b5c4b1']};let p=palettes[type]||palettes.temperate;sky.addColorStop(0,p[0]);sky.addColorStop(1,p[1]);ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+let seed=actual.lat*10+actual.lon;function rnd(i){let x=Math.sin(i*127.1+seed)*43758.5453;return x-Math.floor(x)}
+// distant hills
+for(let layer=0;layer<3;layer++){ctx.beginPath();ctx.moveTo(0,h*.56+layer*28);for(let x=0;x<=w;x+=18){let y=h*(.48+layer*.055)+Math.sin(x*.004+layer*2+offset*.001)*30+Math.sin(x*.012+layer)*12;ctx.lineTo(x,y)}ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=type==='desert'?['#bd8756','#a66e49','#875b42'][layer]:['#617d76','#4f6c5c','#3e5a4d'][layer];ctx.fill()}
+if(type==='mountain'||type==='north'){for(let i=0;i<9;i++){let x=i*w/8;ctx.beginPath();ctx.moveTo(x-100,h*.54);ctx.lineTo(x+35,h*(.12+rnd(i)*.2));ctx.lineTo(x+160,h*.56);ctx.fillStyle='#647f83';ctx.fill();ctx.beginPath();ctx.moveTo(x+5,h*(.28+rnd(i)*.08));ctx.lineTo(x+35,h*(.12+rnd(i)*.2));ctx.lineTo(x+70,h*(.3+rnd(i)*.08));ctx.fillStyle='#e6ece8';ctx.fill()}}
+if(type==='coast'||type==='tropical'){ctx.fillStyle='#4e9eae';ctx.fillRect(0,h*.58,w,h*.12);ctx.fillStyle='#d9c49a';ctx.fillRect(0,h*.68,w,h*.05)}
+// buildings and trees in midground
+for(let i=0;i<32;i++){let x=rnd(i+20)*w,y=h*.54+rnd(i+70)*h*.12,scale=.5+rnd(i+100)*.8;if(type==='city'||type==='japan'||type==='med'||type==='southern'){let bw=35*scale,bh=(55+rnd(i+200)*90)*scale;ctx.fillStyle=type==='med'?'#c78f67':type==='japan'?'#8d7561':'#b6b6a7';ctx.fillRect(x,y-bh,bw,bh);ctx.fillStyle='#4b5a5d';for(let j=0;j<3;j++)ctx.fillRect(x+6+j*9,y-bh+12,5,8)}else{ctx.fillStyle=type==='desert'?'#a77b53':'#315f49';ctx.beginPath();ctx.arc(x,y-18*scale,20*scale,0,Math.PI*2);ctx.fill();ctx.fillStyle='#6c5940';ctx.fillRect(x-4,y-5,8,30)}}
+ctx.fillStyle=type==='desert'?'#b88a5a':'#6b765f';ctx.fillRect(0,h*.72,w,h*.28);
+// road perspective
+ctx.fillStyle='#4a4b49';ctx.beginPath();ctx.moveTo(w*.38,h);ctx.lineTo(w*.46,h*.72);ctx.lineTo(w*.55,h*.72);ctx.lineTo(w*.68,h);ctx.closePath();ctx.fill();
+ctx.strokeStyle='#e8dfb8';ctx.lineWidth=5;ctx.setLineDash([35,30]);ctx.beginPath();ctx.moveTo(w*.525,h);ctx.lineTo(w*.505,h*.73);ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle='#fff';ctx.font='bold 22px system-ui';ctx.fillText(flag(actual.c)+'  Explore the scene',28,42);
+}
+function drawMap(){let c=$('map'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.fillStyle='#dce8e7';ctx.fillRect(0,0,w,h);
+// latitude / longitude grid
+ctx.strokeStyle='#c3d4d2';ctx.lineWidth=1;for(let lon=-180;lon<=180;lon+=30){let x=(lon+180)/360*w;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let lat=-60;lat<=80;lat+=20){let y=(90-lat)/180*h;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+// stylized continent silhouettes, coordinates in lon/lat
+let polys=[
+[[-168,70],[-145,72],[-125,55],[-124,40],[-105,25],[-97,15],[-82,8],[-78,25],[-60,48],[-80,60],[-105,72]],
+[[-80,12],[-65,8],[-50,-5],[-44,-22],[-55,-55],[-70,-50],[-78,-20]],
+[[-12,72],[35,70],[60,55],[42,35],[30,5],[10,-35],[-5,-35],[-18,5],[-25,35]],
+[[35,70],[100,75],[150,60],[170,48],[145,30],[120,5],[100,0],[80,10],[60,30]],
+[[112,-11],[155,-10],[153,-40],[130,-44],[114,-30]],
+[[-50,82],[-20,80],[-30,60],[-50,60]]
+];
+function xy(lon,lat){return [(lon+180)/360*w,(90-lat)/180*h]}
+ctx.fillStyle='#a8c4b1';ctx.strokeStyle='#8da99b';ctx.lineWidth=2;for(let poly of polys){ctx.beginPath();poly.forEach((p,i)=>{let q=xy(...p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fill();ctx.stroke()}
+if(pin){let q=xy(pin.lon,pin.lat);ctx.fillStyle='#e64c55';ctx.beginPath();ctx.arc(q[0],q[1],11,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke()}
+}
+$('map').addEventListener('click',e=>{if(locked)return;let r=$('map').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*700,y=(e.clientY-r.top)/r.height*510;pin={lon:x/700*360-180,lat:90-y/510*180};$('pinText').textContent=`${pin.lat.toFixed(1)}°, ${pin.lon.toFixed(1)}°`;$('guessBtn').disabled=false;$('status').textContent='Pin placed. Ready to lock in your guess?';drawMap()});
+function distance(a,b){let R=6371,rad=x=>x*Math.PI/180,dlat=rad(b.lat-a.lat),dlon=rad(b.lon-a.lon),v=Math.sin(dlat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dlon/2)**2;return 2*R*Math.asin(Math.sqrt(v))}
+function submitGuess(){if(!pin||locked)return;locked=true;let km=distance(pin,actual),pts=Math.round(5000*Math.exp(-km/1800));if(km<1)pts=5000;total+=pts;rounds.push({km,pts});$('scoreLabel').textContent=`Score: ${total.toLocaleString()}`;$('status').textContent='';$('result').style.display='block';$('result').innerHTML=`<h2>${actual.n}</h2><div class="scorebig">+${pts.toLocaleString()} points</div><p>${actual.s}</p><div class="stats"><span class="pill">${km.toFixed(1)} km away</span><span class="pill">${actual.c}</span></div><button onclick="advance()">${round===4?'SEE FINAL SCORE':'NEXT ROUND'}</button>`;drawMap();let ctx=$('map').getContext('2d'),q=[(actual.lon+180)/360*700,(90-actual.lat)/180*510];ctx.strokeStyle='#e04b4b';ctx.lineWidth=3;ctx.beginPath();ctx.arc(q[0],q[1],10,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo((pin.lon+180)/360*700,(90-pin.lat)/180*510);ctx.stroke()}
+function advance(){round++;nextRound()}
+function finish(){let b=Math.max(best(),total);localStorage.setItem('wwbest',b);show('finish');$('finalScore').textContent=total.toLocaleString()+' points';$('finishText').textContent=`You scored ${total.toLocaleString()} out of 25,000 in ${mode}.`; $('bestFinish').textContent='Personal best: '+b.toLocaleString()}
+const pano=$('panorama');pano.addEventListener('pointerdown',e=>{dragX=e.clientX;pano.setPointerCapture(e.pointerId)});pano.addEventListener('pointermove',e=>{if(e.buttons){offset+=(e.clientX-dragX);dragX=e.clientX;drawScene()}});buildCountries();
+</script>
+</body></html>
