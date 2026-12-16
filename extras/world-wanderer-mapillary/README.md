@@ -1,31 +1,32 @@
 # World Wanderer — Mapillary Edition
 
-A browser-based geography guessing game. It uses Mapillary's Graph API to discover public street-level images and MapillaryJS to display the selected image. OpenStreetMap supplies the interactive guessing map.
+A browser-based geography guessing game using Mapillary street-level imagery and an OpenStreetMap guessing map.
 
-## Run it
-Open `index.html` in a modern browser while connected to the internet. Because the game calls external APIs and loads map tiles, it is not an offline game.
+## Blob-tab support
+The game is packaged as a **single self-contained `index.html`**. Its CSS and game JavaScript are embedded directly, so it does not depend on relative file paths that fail when an HTML previewer opens the file through a `blob:` URL. MapillaryJS, Leaflet, their stylesheets, Mapillary's API, and OpenStreetMap tiles still load from the internet.
+
+Open this `index.html` in your blob-tab previewer or a normal browser. Internet access is required. Some previewers impose their own network restrictions; if a previewer blocks external requests, the game cannot bypass that restriction.
 
 ## Set up Mapillary
-1. Visit https://www.mapillary.com/developer and sign in.
-2. Create/register an application and obtain an access token according to Mapillary's current developer instructions.
+1. Visit https://www.mapillary.com/dashboard/developers and sign in.
+2. Register an application and obtain its client access token.
 3. Open the game and choose **SET UP TOKEN**.
-4. Paste the token. It is stored in this browser's local storage only and is not committed to this repository.
+4. Paste the token. It is stored locally when browser storage is available. In a restricted preview context, temporary in-memory storage is used instead, so you may need to enter the token again after reloading.
 
-Do not commit a personal token to a public repository. If you publish/host the game for other players, review Mapillary's current developer terms and use an appropriate token/authentication arrangement. Do not treat a browser-stored token as a secret.
+Do not commit a personal token to a public repository. A browser-side token is visible to the person using the game; do not treat it as a server-side secret.
 
 ## Game modes
-Global, United States, Canada, Popular Countries, plus individual countries represented in the location seed list. The game samples city areas, then queries Mapillary for public imagery near a sampled coordinate. Contributor coverage is uneven; a given area may not return imagery. This is a practical prototype, not a guarantee of random road coverage across every country.
+Global, United States, Canada, Popular Countries, plus individual countries represented in the location seed list. The game samples city areas, then queries Mapillary for public imagery near a sampled coordinate. Contributor coverage is uneven.
 
 ## Providers and attribution
 - Street-level images and image metadata: Mapillary, subject to Mapillary's terms and applicable creator attribution requirements.
 - Guessing map tiles: OpenStreetMap contributors. Attribution is displayed on the map.
 
-The game requests image metadata as rounds are played. It does not package, scrape, bulk-download, or redistribute a street-imagery archive.
-
 ## Scoring
-Five rounds, up to 5,000 points per round. Best score is stored locally in the browser.
+Five rounds, up to 5,000 points per round. Best score is stored locally when browser storage is available.
 
 ## Limitations
 - Requires internet and a valid Mapillary access token.
 - Coverage varies by region.
-- City-area seed points are used to find nearby photos; country boundaries are not polygon-filtered, so a photo near a border could fall outside the selected country.
+- City-area seed points are used; country boundaries are not polygon-filtered.
+- Blob-tab operation depends on the previewer's support for external network requests and the browser's CORS handling.
