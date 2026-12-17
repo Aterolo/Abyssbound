@@ -38,30 +38,30 @@ function mimeFor(path){const x=path.split(".").pop().toLowerCase();return ({html
 function bytesDataUrl(bytes,type){let bin="";const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)bin+=String.fromCharCode(...bytes.subarray(i,i+chunk));return "data:"+type+";base64,"+btoa(bin)}
 function cleanPath(path){const stack=[];for(const part of path.split("/")){if(!part||part===".")continue;if(part==="..")stack.pop();else stack.push(part)}return stack.join("/")}
 async function buildSiteBundle(){
-const htmlFiles=entries.filter(e=>!e.isDir&&/\\.html?$/i.test(e.name));
+const htmlFiles=entries.filter(e=>!e.isDir&&/\.html?$/i.test(e.name));
 if(!htmlFiles.length)throw Error("No .html page was found in this ZIP.");
-const main=htmlFiles.find(e=>/(^|\\/)index\\.html?$/i.test(e.name))||htmlFiles[0];
+const main=htmlFiles.find(e=>/(^|\/)index\.html?$/i.test(e.name))||htmlFiles[0];
 const base=main.name.includes("/")?main.name.slice(0,main.name.lastIndexOf("/")+1):"";
 const rawFiles=new Map(),dataMap=new Map(),archiveRecords=[];let totalBytes=0;
 for(const e of entries){if(e.isDir)continue;const dv=new DataView(archiveBytes.buffer,archiveBytes.byteOffset,archiveBytes.byteLength),p=e.local;if(u32(dv,p)!==0x04034b50)throw Error('Invalid local ZIP header for '+e.name);const start=p+30+u16(dv,p+26)+u16(dv,p+28),compressed=archiveBytes.slice(start,start+e.comp);let bytes=null,decodeError='';try{bytes=await extract(e);rawFiles.set(e.name,bytes);totalBytes+=bytes.length;dataMap.set(e.name,bytesDataUrl(bytes,mimeFor(e.name)))}catch(err){decodeError=err.message}archiveRecords.push({entry:e,bytes,compressed,decodeError})}
-const resolve=(raw,from)=>{const v=raw.trim();if(!v||v.startsWith("#")||/^(data:|blob:|https?:|mailto:|tel:|javascript:|\\/\\/)/i.test(v))return raw;const clean=v.split(/[?#]/)[0];const key=cleanPath((clean.startsWith("/")?"":from)+clean);return dataMap.get(key)||raw};
-for(const e of entries.filter(x=>!x.isDir&&/\\.css$/i.test(x.name))){
+const resolve=(raw,from)=>{const v=raw.trim();if(!v||v.startsWith("#")||/^(data:|blob:|https?:|mailto:|tel:|javascript:|\/\/)/i.test(v))return raw;const clean=v.split(/[?#]/)[0];const key=cleanPath((clean.startsWith("/")?"":from)+clean);return dataMap.get(key)||raw};
+for(const e of entries.filter(x=>!x.isDir&&/\.css$/i.test(x.name))){
 let css=decoder.decode(rawFiles.get(e.name));const from=e.name.includes("/")?e.name.slice(0,e.name.lastIndexOf("/")+1):"";
-css=css.replace(/url\\((["']?)(?!data:|https?:|blob:|\\/\\/)([^)'"]+)\\1\\)/gi,(all,q,val)=>"url("+q+resolve(val,from)+q+")");
-css=css.replace(/@import\\s+(?:url\\()?["']([^"']+)["']\\)?[^;]*;/gi,(all,val)=>"@import url("+resolve(val,from)+");");
+css=css.replace(/url\((["']?)(?!data:|https?:|blob:|\/\/)([^)'"]+)\1\)/gi,(all,q,val)=>"url("+q+resolve(val,from)+q+")");
+css=css.replace(/@import\s+(?:url\()?["']([^"']+)["']\)?[^;]*;/gi,(all,val)=>"@import url("+resolve(val,from)+");");
 dataMap.set(e.name,"data:text/css;charset=utf-8;base64,"+btoa(unescape(encodeURIComponent(css))))
 }
 let html=decoder.decode(rawFiles.get(main.name));
-html=html.replace(/\\b(src|href|poster|data|action)=(["'])(.*?)\\2/gi,(all,attr,q,val)=>{if(/^href$/i.test(attr)&&/^(#|javascript:)/i.test(val))return all;return attr+"="+q+resolve(val,base)+q});
-html=html.replace(/srcset=(["'])(.*?)\\1/gi,(all,q,val)=>"srcset="+q+val.split(",").map(part=>{const bits=part.trim().split(/\\s+/);bits[0]=resolve(bits[0],base);return bits.join(" ")}).join(", ")+q);
-html=html.replace(/url\\((["']?)(?!data:|https?:|blob:|\\/\\/)([^)'"]+)\\1\\)/gi,(all,q,val)=>"url("+q+resolve(val,base)+q+")");
+html=html.replace(/\b(src|href|poster|data|action)=(["'])(.*?)\2/gi,(all,attr,q,val)=>{if(/^href$/i.test(attr)&&/^(#|javascript:)/i.test(val))return all;return attr+"="+q+resolve(val,base)+q});
+html=html.replace(/srcset=(["'])(.*?)\1/gi,(all,q,val)=>"srcset="+q+val.split(",").map(part=>{const bits=part.trim().split(/\s+/);bits[0]=resolve(bits[0],base);return bits.join(" ")}).join(", ")+q);
+html=html.replace(/url\((["']?)(?!data:|https?:|blob:|\/\/)([^)'"]+)\1\)/gi,(all,q,val)=>"url("+q+resolve(val,base)+q+")");
 html=html.replace(/<head([^>]*)>/i,'<head$1><meta name="viewport" content="width=device-width,initial-scale=1">');
 // Preserve EVERY archive file in the exported HTML, including source files not directly referenced by the homepage.
 const toBase64=bytes=>{let bin="";for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(bin)};
 const manifest=archiveRecords.map(({entry,bytes,compressed,decodeError})=>({path:entry.name,mime:mimeFor(entry.name),size:entry.size,compressedSize:entry.comp,compressionMethod:entry.method,contentBase64:bytes?toBase64(bytes):null,zipPayloadBase64:toBase64(compressed),contentDecoded:!!bytes,decodeError:decodeError||null}));
 const payload=btoa(unescape(encodeURIComponent(JSON.stringify(manifest))));
-const allFiles='<script type="application/x-jarvis-bundle" id="jarvis-bundle-manifest">'+payload+'</script>';
-html=html.replace(/<\\/body>/i,allFiles+"</body>");
+const allFiles='<script type="application/x-jarvis-bundle" id="jarvis-bundle-manifest">'+payload+'<\/script>';
+html=html.replace(/<\/body>/i,allFiles+"</body>");
 if(!html.includes(allFiles))html+=allFiles;
 return {html,main:main.name,count:manifest.length,decodedCount:rawFiles.size,totalBytes};
 }
