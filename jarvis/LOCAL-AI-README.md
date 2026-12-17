@@ -1,40 +1,53 @@
-# JARVIS Local AI
+# J.A.R.V.I.S. — HUD Edition
 
-A standalone single-file JARVIS-inspired assistant with an actual language model running locally in the browser.
+A single-file browser assistant with a cinematic command-center interface based on the supplied visual reference.
 
-## Launch
+## Interface
+
+- Full-screen dark command-center layout with cyan outlines, gold accents, grid background and corner HUD marks.
+- Animated central reactor with concentric rings, rotating segmented displays, a geometric core and ONLINE state.
+- Left-side SYSTEM, INBOX and GITHUB panels.
+- Right-side live TRANSCRIPT and terminal-style activity feed.
+- Bottom command bar with keyboard and voice-input controls.
+- Responsive layout for narrower screens.
+
+## Start
 
 1. Open `JARVIS-Local-AI.html` in a recent Chrome or Edge browser.
-2. Select **Qwen 0.5B** first. Try 1.5B only if your Chromebook has enough available graphics memory.
-3. Press **Initialize Core** and allow the first model download to finish.
-4. Start chatting. The browser caches model files for later sessions.
+2. Use the **INITIALIZE CORE** control and allow the first model download to finish.
+3. Start chatting in the command bar. Press Enter to send; press Tab or MIC to start voice input.
+4. The selected Qwen2.5 0.5B quantized model runs locally through WebLLM + WebGPU after download.
 
-If opening the file directly blocks module loading or WebGPU, serve the file from a local web server or host it on HTTPS.
+If direct file opening blocks module loading or WebGPU, serve the file from a local web server or HTTPS origin. The first model initialization requires an internet connection; the model is then cached by the browser.
 
-## Features
+## Current capabilities
 
-- In-browser local LLM inference through WebLLM + WebGPU; no API key, Ollama server, or paid AI service.
-- Futuristic HUD interface with animated core, live clock, system status, and session telemetry.
-- Chat history, personal memories, and tasks saved in browser local storage.
-- Voice input where browser speech recognition is supported.
-- Spoken responses using available browser/OS voices, with an en-GB preference.
-- Export conversation to a text file.
-- Quick actions for local time, browser web search, task management, and one-minute reminders.
-- Local commands: `remember: ...`, `add task: ...`, `show tasks`, `what time is it`.
-- Reminders are in-page timers and require the tab to remain open.
+- Local language-model chat using WebLLM and WebGPU.
+- Persistent conversation history, memories and task list in browser local storage.
+- Spoken responses using available browser/OS voices (prefers en-GB).
+- Browser speech recognition where supported.
+- Local commands:
+  - `remember: ...`
+  - `add task: ...`
+  - `show tasks`
+  - `what time is it`
+  - `search for ...`
+- Live clock, session activity log and HUD status.
+- GitHub panel opens this project's JARVIS folder.
 
-## Limitations — read before use
+## Important limitations
 
-- The model weights are not embedded in the HTML because they are large. The first launch downloads them; after caching, model inference runs locally in the browser.
-- WebGPU is required. Model compatibility and speed depend on the Chromebook's GPU, memory, browser and available resources. Start with 0.5B.
-- This is a real local language model, but small models are not as capable as large cloud models or the fictional JARVIS.
-- Browser speech recognition may rely on browser/vendor services. Speech output uses installed system/browser voices; it is not the original film voice.
-- Web search opens Google results in a new tab; JARVIS does not read or summarize those results in this version.
-- No unrestricted OS control, shell access, background notifications, email integration, or automatic file access is included.
-- Memory, tasks and chat are stored in this browser profile. Clearing site data can erase them.
+- The model weights are not embedded in the HTML. The first run downloads a large model. WebGPU support, memory and speed depend on the Chromebook and browser. This is a small local model, not a frontier-scale model or the fictional JARVIS.
+- Voice recognition may use browser/vendor services. Spoken output uses an installed system/browser voice; it is not the original film actor's voice.
+- Search opens Google results in a new tab. This build does not retrieve or summarize search result pages.
+- INBOX is a visual placeholder; no Gmail or other email account is connected.
+- The GitHub panel links to the project; it does not display live repository notifications or pull requests.
+- No unrestricted operating-system control, shell execution, background service, autonomous browser control, or automatic access to local files is included.
+- Reminders and background notifications are not implemented in this HUD edition.
+- Chat, memories and tasks are stored in this browser profile. Clearing site data can erase them.
 
 ## Technology
 
-- Single HTML file with embedded CSS and JavaScript.
-- WebLLM loaded from esm.run.
-- Qwen2.5 quantized model variants hosted by MLC AI.
+- One standalone HTML file with embedded CSS and JavaScript.
+- WebLLM loaded from `https://esm.run/@mlc-ai/web-llm`.
+- Qwen2.5 0.5B Instruct quantized model, executed locally through WebGPU.
