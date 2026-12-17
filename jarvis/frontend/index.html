@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#050b12"/>
+  <title>J.A.R.V.I.S. — Personal Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">J</span><div><strong>J.A.R.V.I.S.</strong><small>PERSONAL INTELLIGENCE SYSTEM</small></div></div>
+      <div class="system-state"><i id="status-dot"></i><span id="status-label">INITIALISING</span><span class="clock" id="clock"></span></div>
+    </header>
+    <main class="layout">
+      <aside class="rail">
+        <button class="nav active" data-view="assistant">◈ <span>Assistant</span></button>
+        <button class="nav" data-view="tasks">▤ <span>Tasks</span></button>
+        <button class="nav" data-view="memory">⌘ <span>Memory</span></button>
+        <button class="nav" data-view="studio">⬡ <span>3D Studio</span></button>
+        <button class="nav" data-view="settings">⚙ <span>Settings</span></button>
+        <div class="rail-bottom">LOCAL<br>INSTANCE</div>
+      </aside>
+      <section class="workspace">
+        <section class="hero-panel panel" id="hero-panel">
+          <div class="panel-head"><span>CORE SYSTEM</span><span class="live-tag">● LIVE INTERFACE</span></div>
+          <div class="orb-wrap"><canvas id="orb"></canvas><div class="orb-caption"><b id="orb-state">STANDBY</b><small>NEURAL INTERFACE</small></div></div>
+          <div class="metrics"><div><small>MODEL</small><b id="model-name">LOCAL / OFFLINE</b></div><div><small>MEMORY</small><b id="memory-count">0 RECORDS</b></div><div><small>UPTIME</small><b id="uptime">00:00:00</b></div></div>
+        </section>
+        <section class="content-panel panel" id="content-panel">
+          <div class="panel-head"><span id="view-title">ASSISTANT INTERFACE</span><span class="muted">SECURE SESSION</span></div>
+          <div id="view-content"></div>
+        </section>
+      </section>
+    </main>
+    <div id="toast" role="status"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
