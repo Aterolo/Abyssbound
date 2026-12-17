@@ -40,7 +40,7 @@ function cleanPath(path){const stack=[];for(const part of path.split("/")){if(!p
 async function buildSiteBundle(){
 const htmlFiles=entries.filter(e=>!e.isDir&&/\.html?$/i.test(e.name));
 if(!htmlFiles.length)throw Error("No .html page was found in this ZIP.");
-const main=htmlFiles.find(e=>/(^|\/)index\.html?$/i.test(e.name))||htmlFiles[0];
+const main=htmlFiles.find(e=>{const leaf=e.name.toLowerCase().split("/").pop();return leaf==="index.html"||leaf==="index.htm"})||htmlFiles[0];
 const base=main.name.includes("/")?main.name.slice(0,main.name.lastIndexOf("/")+1):"";
 const rawFiles=new Map(),dataMap=new Map(),archiveRecords=[];let totalBytes=0;
 for(const e of entries){if(e.isDir)continue;const dv=new DataView(archiveBytes.buffer,archiveBytes.byteOffset,archiveBytes.byteLength),p=e.local;if(u32(dv,p)!==0x04034b50)throw Error('Invalid local ZIP header for '+e.name);const start=p+30+u16(dv,p+26)+u16(dv,p+28),compressed=archiveBytes.slice(start,start+e.comp);let bytes=null,decodeError='';try{bytes=await extract(e);rawFiles.set(e.name,bytes);totalBytes+=bytes.length;dataMap.set(e.name,bytesDataUrl(bytes,mimeFor(e.name)))}catch(err){decodeError=err.message}archiveRecords.push({entry:e,bytes,compressed,decodeError})}
