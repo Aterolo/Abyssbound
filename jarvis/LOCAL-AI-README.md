@@ -46,3 +46,16 @@ If opening the file directly blocks JavaScript modules or WebGPU, serve it from 
 - WebLLM loaded from `https://esm.run/@mlc-ai/web-llm`.
 - Qwen2.5 0.5B Instruct quantized model via WebGPU.
 - Browser Web Speech APIs, File API, localStorage, Notification API (where supported).
+
+
+## Productivity upgrade
+
+The command center now also includes:
+
+- **Notes vault:** create, edit, and delete notes saved in local browser storage.
+- **Focus chamber:** selectable 15, 25, 45, and 60-minute sessions, pause/reset controls, and spoken completion alert.
+- **Task metadata:** set a priority and due date when creating tasks.
+- **Conversation export:** export the current saved chat as a plain-text transcript.
+- **Keyboard shortcuts:** `Ctrl/Cmd + /` focuses the chat input; `Escape` leaves the chat input; `Ctrl/Cmd + S` saves a note while the Notes view is open.
+
+These are local browser features. Focus sessions require the page to stay open, and notes/tasks remain in this browser profile unless exported. The app still needs an end-to-end run in the target browser to verify WebGPU model loading, speech recognition, and all UI interactions.
