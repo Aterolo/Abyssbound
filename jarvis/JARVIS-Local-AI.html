@@ -31,6 +31,65 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:var(--text
 .note-card textarea{width:100%;background:#06111b;color:var(--text);border:1px solid #245563;border-radius:5px;padding:9px;min-height:90px}
 .task-meta{font:10px var(--mono);color:var(--muted);display:block;margin-top:4px}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* ONE-SCREEN COMMAND CENTER + INPUT FIX */
+html,body{height:100%;min-height:100%;overflow:hidden}
+body{min-height:0}
+header{height:58px;min-height:58px;padding:0 18px}
+.layout{height:calc(100dvh - 58px);max-width:none;margin:0;padding:10px 12px;gap:10px;grid-template-columns:218px minmax(0,1fr) 246px;overflow:hidden}
+.left,.right,.centercol{min-height:0;min-width:0;gap:10px}
+.left,.right{overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.panel{border-radius:7px}
+.panel h2{padding:9px 11px;font-size:11px}
+.pad{padding:10px}
+.clock{font-size:23px;margin-top:4px}
+.nav{gap:5px}
+.nav button{padding:7px 8px;font-size:11px}
+.reactor-wrap{min-height:0;height:148px;flex:0 0 148px}
+.reactor{width:126px}
+.reactor-label{font-size:9px;margin-top:-13px}
+.workspace{height:100%;overflow:hidden}
+.section.active.chat{display:flex!important;flex-direction:column;flex:1 1 auto;min-height:260px;height:auto;overflow:hidden}
+.chat h2{flex:0 0 auto}
+.messages{min-height:0;flex:1 1 auto;overscroll-behavior:contain}
+.quick{flex:0 0 auto;padding-bottom:7px}
+.compose{flex:0 0 auto;position:relative;z-index:2;background:#071722}
+.compose input{min-width:0;min-height:42px;pointer-events:auto;user-select:text;-webkit-user-select:text;opacity:1}
+.compose button{flex:0 0 auto}
+.centercol>.section.active:not(.chat){display:block;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.centercol>.section.active:not(.chat) .pad{padding:12px}
+.right .panel,.left .panel{flex:0 0 auto}
+.metric{padding:5px 0;font-size:10px}
+.field{margin:7px 0;gap:4px}
+.field input,.field select,.field textarea{padding:8px}
+.toolrow{gap:5px}
+.toolrow button{padding:6px 8px;font-size:11px}
+.footer{display:none}
+@media(max-width:1050px){
+ .layout{grid-template-columns:190px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .right{display:none}
+}
+@media(max-width:700px){
+ html,body{height:auto;min-height:100%;overflow:auto}
+ header{position:relative;height:auto;min-height:56px;padding:8px 10px;gap:8px}
+ .brand{font-size:15px;letter-spacing:.12em}
+ .brand small{font-size:8px}
+ .header-right{gap:6px;font-size:9px}
+ .header-right #modelStatus{display:none}
+ .header-right button{padding:6px;font-size:10px}
+ .layout{height:auto;min-height:calc(100dvh - 56px);display:flex;flex-direction:column;overflow:visible;padding:8px}
+ .left{order:2;overflow:visible}
+ .centercol{order:1;height:auto;overflow:visible}
+ .right{display:flex;order:3;overflow:visible}
+ .reactor-wrap{height:112px;flex-basis:112px}
+ .reactor{width:94px}
+ .section.active.chat{height:calc(100dvh - 250px);min-height:360px;flex:none}
+ .centercol>.section.active:not(.chat){overflow:visible}
+ .chat .compose{gap:5px;padding:7px}
+ .chat .compose input{width:1px;flex:1 1 0;padding:9px;font-size:14px}
+ .chat .compose button{padding:8px;font-size:10px}
+}
+
 </style></head>
 <body>
 <header><div class="brand">J.A.R.V.I.S.<small>PERSONAL INTELLIGENCE SYSTEM · LOCAL CORE</small></div><div class="header-right"><span class="desktop" id="modelStatus">CORE NOT INITIALIZED</span><span class="status" id="status">STANDBY</span><button id="initBtn" class="primary">INITIALIZE CORE</button></div></header>
